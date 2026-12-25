@@ -1,0 +1,23 @@
+lambda = 19/25  K = 260304/225625  beta ~ 0.00000 gamma ~ 0.07791
+origin box tau>0 e>0: 0.0008
+origin box tau>0 e<0: 0.0007
+origin box tau<0 e>0: 0.0029
+origin box tau<0 e<0: 0.0029
+left: ok, 10041 boxes, 3.7s
+leftcorner: ok, 81 boxes, 0.2s
+right: ok, 6695 boxes, 0.6s
+rightcorner: ok, 2596 boxes, 0.3s
+    side level boxes 228736 remaining 119908 17s
+    side level boxes 239816 remaining 104646 25s
+    side level boxes 209292 remaining 95008 31s
+side: ok, 1377260 boxes, 40.7s
+    interior level boxes 262154 remaining 225503 14s
+    interior level boxes 451006 remaining 363090 26s
+    interior level boxes 726180 remaining 486713 48s
+    interior level boxes 973426 remaining 556135 68s
+    interior level boxes 1112270 remaining 447500 104s
+    interior level boxes 895000 remaining 279387 117s
+    interior level boxes 558774 remaining 183239 124s
+    interior level boxes 366478 remaining 69449 129s
+interior: ok, 6171307 boxes, 138.1s
+VERIFIED: lambda_c <= 19/25, strain 24%  (184s)

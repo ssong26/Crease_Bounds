@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cA}{\mathcal A}\newcommand{\cAs}{\mathcal A^{\infty}}
+\newcommand{\lc}{\lambda_c}\newcommand{\lcs}{\lambda_c^{\infty}}
+% ---- main numbers
+\newcommand{\stab}{0.76}\newcommand{\stabpct}{24}
+\newcommand{\Kval}{1.1537}\newcommand{\ezero}{-\tfrac{49}{64}}\newcommand{\certfile}{certificate\_076.json}
+\newcommand{\stabg}{0.69}\newcommand{\stabgpct}{31}
+\newcommand{\unst}{0.6474}\newcommand{\unstpct}{35.26}
+\title{Rigorous two-sided bounds on the critical strain for creasing of a neo-Hookean half-plane}
+\author{Siyuan Song\\ Providence, RI 02906, USA\\ \texttt{songsiyuanxjtu@gmail.com}}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+A soft elastic solid under lateral compression forms creases at its free surface well before the strain of about $45.6\%$ at which Biot's linear analysis predicts instability. Finite element calculations place the energetic threshold for an incompressible neo-Hookean half-plane in plane strain near $35.3\%$. We prove bounds on this threshold from both sides, for localized perturbations of arbitrary size and shape. The flat surface has the least energy among all such perturbations when the compressive strain is at most $\stabpct\%$, and it is not a strong local minimizer when the strain is $\unstpct\%$ or more. In terms of the critical stretch, $\unst<\lc\le\stab$; the best rigorous bounds we know of before this work are $0.6465<\lc\le0.999139$, due to Qian, and Chen and Yang found numerically a crease with negative energy at $\lambda=0.6473$. If the deformed surface has no overhang, stability holds up to a strain of $\stabgpct\%$. This class allows vertical self-contact and contains the crease that we use to prove instability. The stability proof rests on an exact identity: the energy change equals a nonnegative Dirichlet integral minus an explicit multiple of $\int|F'-1|^2$, where $F$ is the conformal map onto the deformed region. Divergences whose integrals vanish for every admissible deformation, together with Bieberbach's inequality $|a_2|\le2$, then reduce stability to a matrix inequality in three real variables. A simple choice, which needs no computer, already gives stability up to a strain of $6\%$. The values $\stabpct\%$ and $\stabgpct\%$ and the instability bound use computer-assisted estimates with rigorous error bounds. For arbitrary perturbations the range between $\stabpct\%$ and $\unstpct\%$ remains open.
+\end{abstract}
+
+\section{Introduction}
+When a block of rubber or gel is compressed along its free surface, the surface does not wrinkle at the strain given by linear stability analysis. It folds into sharp, self-contacting creases at a smaller strain. For an incompressible neo-Hookean half-space in plane strain, Biot \cite{Biot} found that the homogeneous state loses linear stability at a stretch $\lambda\approx0.544$, that is, a compressive strain $1-\lambda\approx45.6\%$. Experiments and finite element calculations give creases near $35\%$ \cite{HZS,HM11,HM12}.
+
+Hohlfeld and Mahadevan \cite{HM11,HM12} explained this gap. The half-space has no intrinsic length, so a perturbation and all its rescaled copies have energies of the same sign. The flat surface can therefore be linearly stable and yet be destabilized by arbitrarily small creases. They related the onset to the failure of quasiconvexity at the boundary, a condition introduced by Ball and Marsden \cite{BM} and extended to incompressible materials by Mac Sithigh \cite{MS}. They also observed that an isolated crease at the threshold has the same energy as the flat state, and computed the critical strain $35.3\%$ by finite elements. Hong, Zhao and Suo \cite{HZS} had earlier computed the critical strain by comparing the energies of a creased and a smooth body. Other approaches locate the onset by matched asymptotics \cite{Ci}, by the driving force on a crease singularity \cite{CT}, or by the shape factor of a crease field \cite{SKK}.
+
+Recently Lonati and Riccobelli \cite{LR} constructed explicit incompressible, injective crease-like perturbations, optimized them numerically, and found a negative energy at $\lambda=0.640$. They judged the sign by numerical quadrature with convergence checks. The sharp threshold was then posed as an open problem on Physics Commons by Zhang and Cui \cite{PC}, who also showed by geometric rigidity \cite{FJM} that the threshold is strictly below $1$, without an explicit constant. Qian \cite{Qian} then proved the explicit two-sided bounds
+\begin{equation}\label{qian}
+0.6465<\lc\le0.999139 ,
+\end{equation}
+the lower one with a certified smooth injective crease and the upper one without using injectivity. In terms of strain, stability was thus proved up to $0.086\%$ and instability from $35.35\%$. Independently, Chen and Yang \cite{CY} constructed an exactly incompressible crease with self-contact that has lower energy than the flat state at $\lambda=0.6473$, a strain of $35.27\%$. They bounded the energy integrals by Taylor models with remainder terms in floating-point arithmetic with allowances for rounding, and describe the result as a numerical upper bound on the critical strain.
+
+In this paper we improve both bounds in \eqref{qian}. The main change is on the stable side. We prove that the critical strain lies between $\stabpct\%$ and $\unstpct\%$, and between $\stabgpct\%$ and $\unstpct\%$ if the deformed surface has no overhang.
+
+\begin{theorem}\label{main}
+Let $\lc$ be the critical stretch of an incompressible neo-Hookean half-plane in plane strain, defined in Section~\ref{setting}. Then
+\[ \unst<\lc\le\stab . \]
+Hence the flat state has the least energy among all localized perturbations when the compressive strain is at most $\stabpct\%$, and is not a strong local minimizer when the strain is $\unstpct\%$ or more. The same bounds hold if only injective perturbations that are smooth up to the free surface are admitted.
+\end{theorem}
+
+The second result concerns perturbations whose deformed surface does not overhang. Let $H$ be the lower half-plane, $e_2$ the upward unit vector, and $\Omega=\varphi(H)$ the deformed region. We say that $\Omega$ \emph{has no overhang} if
+\begin{equation}\label{nooverhang}
+\Omega-se_2\subset\Omega\qquad\text{for all }s\ge0,
+\end{equation}
+that is, if every vertical line meets $\Omega$ in the empty set or in a ray that extends downwards. The region below a graph has this property, and so has such a region with vertical slits removed that reach up to the graph, as for a crease with vertical self-contact. The condition restricts only the deformed shape and not the motion of the material points.
+
+\begin{theorem}\label{graph}
+If $\lambda\ge\stabg$, the flat state has the least energy among all localized perturbations whose deformed region has no overhang. For every $\lambda\le\unst$ there is a localized perturbation in this class with lower energy than the flat state. It can be chosen injective and smooth up to the free surface.
+\end{theorem}
+
+Theorem~\ref{graph} does not improve the bound on $\lc$ in Theorem~\ref{main}, because we have not excluded that an overhanging shape is favourable at a strain between $\stabpct\%$ and $\stabgpct\%$.
+
+The upper bound on $\lc$ starts from an exact formula for the energy in terms of the conformal map $F$ onto the deformed region (Proposition~\ref{identity}). It isolates the only negative term in the energy, which depends on the shape of the deformed region and not on how the material is arranged inside it. We then add to the energy integrals that vanish for every admissible deformation: a pressure multiplies the incompressibility constraint, and self-equilibrated stress fields built from $F$ are paired with the displacement. Because the deformation is injective, $F$ is univalent, and Bieberbach's inequality bounds $F''/F'$. This is where the impenetrability of matter enters. Stability follows if a symmetric $7\times7$ matrix is positive semidefinite for all values of three real variables: $\ln|F'|$, $\arg F'$, and the ratio of the depth of the material point to its depth in the conformal coordinate (Proposition~\ref{criterion}). As an illustration that can be followed without a computer, functions of $|F'|$ alone and a constant weight give stability up to $6\%$ strain in about a page (Theorem~\ref{hand}). With functions found by semidefinite programming and verified by interval arithmetic it gives $\stab$ (Theorem~\ref{cert}). If $\Omega$ has no overhang, then $|\arg F'|<\pi/2$, and the Schwarz--Pick inequality gives a sharper bound for $F''/F'$. The matrix then has to be positive semidefinite only for these angles, and the method reaches $\stabg$ (Section~\ref{sec:graph}).
+
+The lower bound on $\lc$ follows from an explicit crease described by piecewise cubic functions with dyadic rational coefficients (Section~\ref{unstable}). Its determinant is made exactly equal to $1$ by a change of variables, and its energy is enclosed with rigorous error bounds. The margin by which it improves \eqref{qian} is small, and the numerical value of the threshold was already known \cite{HM12}. The strain $\unstpct\%$ is almost the same as the value $35.27\%$ of \cite{CY}. What is gained is a proof with rigorous error bounds, also for smooth injective perturbations. The bound is within about $10^{-4}$ of our numerical estimate of the threshold.
+
+The injectivity of the deformation is essential for our stability bounds. What remains without it is discussed in Appendix~\ref{appnoninj}.
+
+\section{Setting and the critical stretch}\label{setting}
+Let $H=\{X\in\R^2:X_2<0\}$, with traction-free boundary, and let $F_0=\operatorname{diag}(\lambda,\lambda^{-1})$ with $0<\lambda<1$. The compressive strain is $1-\lambda$. The energy density is $\frac12|\nabla\varphi|^2$, so the shear modulus is $1$.
+
+We call $\psi:\overline H\to\R^2$ \emph{admissible}, $\psi\in\cA$, if it is Lipschitz, $\det\nabla\psi=1$ almost everywhere, $\psi(X)=X$ outside a bounded set, and $\psi$ is injective outside a null set. The last condition allows the free surface to touch itself. We write $\cAs\subset\cA$ for the maps that are moreover smooth up to $\partial H$ and injective on $\overline H$. The perturbed deformations at stretch $\lambda$ are $\varphi=F_0\psi$, and their energy relative to the flat state is
+\[ \Delta E_\lambda(\psi)=\tfrac12\int_H\bigl(|\nabla\varphi|^2-|F_0|^2\bigr)\dd X . \]
+Put $w=\psi-\id$, which has bounded support, and
+\[ A(\psi)=\int_H\bigl(|\nabla\psi_1|^2-1\bigr)\dd X=\int_H|\nabla w_1|^2\dd X,\qquad B(\psi)=\int_H\bigl(|\nabla\psi_2|^2-1\bigr)\dd X . \]
+The second expression for $A$ holds because $\int_H\partial_1w_1=0$. Then
+\begin{equation}\label{split}
+2\Delta E_\lambda=\lambda^2A+\lambda^{-2}B .
+\end{equation}
+If $A=0$, then $\psi_1=X_1$, and $\det\nabla\psi=1$ gives $\partial_2\psi_2=1$, so $\psi=\id$. We may therefore define
+\begin{equation}\label{lc}
+\lc^4=\sup\Bigl\{-\frac{B(\psi)}{A(\psi)}:\ \psi\in\cA,\ \psi\neq\id\Bigr\},
+\end{equation}
+and define $\lcs$ in the same way with $\cAs$ in place of $\cA$. Clearly $\lcs\le\lc$. We do not know whether they are equal. The threshold in \cite{PC,Qian} is $\lcs$, so \eqref{qian} refers to it; Qian's upper bound is proved for smooth maps without injectivity.
+
+\begin{proposition}\label{threshold}
+If $\lambda>\lc$, then for every $\psi\in\cA$
+\[ \Delta E_\lambda(\psi)\ \ge\ \tfrac12\lambda^{-2}(\lambda^4-\lc^4)\int_H|\nabla w_1|^2\dd X\ \ge 0, \]
+with equality only for $\psi=\id$. If $\lambda=\lc$, then $\Delta E_\lambda\ge0$. If $\lambda<\lc$, there are admissible perturbations, uniformly as close to the flat state as desired, with $\Delta E_\lambda<0$.
+\end{proposition}
+\begin{proof}
+By \eqref{split}, $2\Delta E_\lambda=\lambda^{-2}(\lambda^4A+B)$, and $B\ge-\lc^4A$. This gives the first two claims. If $\lambda<\lc$, choose $\psi$ with $-B/A>\lambda^4$, so that $\Delta E_\lambda(\psi)<0$. The maps $\psi_\rho(X)=\rho\,\psi(X/\rho)$ are admissible, $\Delta E_\lambda(\psi_\rho)=\rho^2\Delta E_\lambda(\psi)$, and $\psi_\rho\to\id$ uniformly as $\rho\to0$.
+\end{proof}
+
+None of this section is new. The splitting \eqref{split} and the monotonicity in $\lambda$ are in \cite{LR}, the scaling argument is in \cite{HM11}, and the variational formula for the threshold is in \cite{PC,Qian}. Since $A+B=\int(|\nabla\psi|^2-2)$, formula \eqref{lc} also reads
+\[ 1-\lc^4=\inf_{\psi\ne\id}\frac{\int_H(|\nabla\psi|^2-2)\dd X}{\int_H|\nabla\psi_1-e_1|^2\dd X}, \]
+so that $1-\lc^4$ is an optimal constant in a rigidity inequality on the half-plane; an equivalent ratio is used in \cite{Qian}.
+
+To prove $\lc\le\lambda$ it is enough to show $\Delta E_\lambda(\psi)\ge0$ for this one $\lambda$ and all $\psi\in\cA$. To prove $\lcs>\lambda$ it is enough to find one $\psi\in\cAs$ with $\Delta E_\lambda(\psi)<0$.
+
+\section{The stable side}\label{stable}
+We first describe the argument in mechanical terms. The definitions and proofs follow in the subsections below.
+
+\emph{Two competing terms.} Think of the deformed region $\Omega$ as given and ask how it can be filled with material at the least energy. We describe a filling by the inverse map $\chi$, which gives the reference position of the material point that is now at $x\in\Omega$. For volume-preserving deformations the neo-Hookean energy is equal to $\frac12\int_\Omega|\nabla\chi|^2$. If we keep this form of the energy but drop the condition that volume is preserved, the best filling $\chi^*$ is explicit: its components are harmonic, and it is the inverse of the conformal map $F$ from the half-plane onto $\Omega$, followed by the homogeneous stretch $F_0^{-1}$. The least energy is then lower than that of the flat state by a multiple of $\int|F'-1|^2$. This gain depends only on the shape of $\Omega$. But $\chi^*$ changes the local area wherever $|F'|\neq1$. The actual inverse map is $\chi=\chi^*+\eta$, where the correction $\eta$ restores incompressibility and costs the energy $\frac12\int|\nabla\eta|^2$. The energy change is exactly the cost minus the gain (Proposition~\ref{identity}). Stability means that the cost is never smaller than the gain.
+
+\emph{Moving energy between points.} The cost is not larger than the gain at every point. For example, where $F'$ is a pure rotation, incompressibility does not require any $\nabla\eta$, but the gain is positive. The cost is paid elsewhere, because $\eta$ is a continuous field. To use this, we add terms whose total is zero for every admissible deformation. They are of three kinds: a pressure multiplied by the incompressibility constraint; divergence-free fields, which play the role of self-equilibrated stresses, paired with $\nabla\eta$; and divergences built from the conformal map and the relative depth defined below. They leave the total energy unchanged but move energy from points with a surplus to points with a deficit.
+
+\emph{Impenetrability.} The added terms involve $F''$, that is, how fast the dilation $|F'|$ and the rotation $\arg F'$ of the conformal map vary from point to point. If they could vary arbitrarily fast, the added terms could not be controlled. But then the surface would penetrate itself: for an injective map, $|F''/F'|$ is at most $3/|y|$, where $|y|$ is the depth in the half-plane on which $F$ is defined. Lemma~\ref{koebe} gives a slightly more precise bound. If the surface has no overhang, the rotation $\arg F'$ is less than $90^\circ$ in absolute value and the bound is stronger (Lemma~\ref{angle}). These bounds enter with a nonnegative weight.
+
+\emph{A check at each point.} It is then enough that the resulting energy density is nonnegative at every point. The pressure and the other fields are prescribed as functions of three local quantities: the dilation $|F'|$, the rotation $\arg F'$, and the ratio of the depth of the material point in the reference state to $|y|$. The first two describe the conformal map and not the deformation gradient of the material. For fixed values of these three, the density is a quadratic polynomial in the remaining unknowns, so the condition is that a symmetric $7\times7$ matrix is positive semidefinite (Proposition~\ref{criterion}). The same functions serve for all shapes $\Omega$.
+
+The proof up to $6\%$ strain in Section~\ref{sec:hand} shows these ideas with functions that can be written down explicitly. For $\stabpct\%$ and $\stabgpct\%$ the functions are splines found by numerical optimization. We have no closed form or simple mechanical interpretation for them. Once they are given, the proof only has to verify the matrix condition.
+
+\subsection{Interior injectivity}
+Let $\psi\in\cA$ and $\varphi=F_0\psi$. Since $\varphi$ is Lipschitz and $\det\nabla\varphi=1$, it is a nonconstant quasiregular map, and hence open \cite{AIM}. It is injective in $H$. Indeed, if $\varphi(a)=\varphi(b)$ with $a\neq b$ in $H$, take disjoint open neighbourhoods $U_a,U_b$ in $H$. The set $W=\varphi(U_a)\cap\varphi(U_b)$ is open and nonempty. Let $N$ be the null set outside which $\psi$ is injective. Then $\varphi(N)$ is null, so some $y\in W$ is not in $\varphi(N)$, and $y$ has two preimages outside $N$, a contradiction.
+
+So $\varphi$ is a quasiconformal homeomorphism of $H$ onto a simply connected domain $\Omega$, and $\Omega\setminus B_{R_0}=H\setminus B_{R_0}$ for some $R_0$. Let $\chi=\varphi^{-1}:\Omega\to H$. It is quasiconformal, so it lies in $W^{1,2}_{\mathrm{loc}}$ and preserves null sets, and $|\nabla\chi|=|(\nabla\varphi)^{-1}\circ\chi|=|\nabla\varphi\circ\chi|$ is bounded. Hence $\chi$ is locally Lipschitz with $\det\nabla\chi=1$, and $\chi(x)=(x_1/\lambda,\lambda x_2)$ for $|x|\ge R_0$. Here we used that for $2\times2$ matrices of determinant $1$ the norms of a matrix and of its inverse agree. Changing variables,
+\begin{equation}\label{inverse}
+2\Delta E_\lambda=\int_\Omega\bigl(|\nabla\chi|^2-\lambda^2-\lambda^{-2}\bigr)\dd x .
+\end{equation}
+If $x\in\Omega$ tends to a point of $\partial\Omega$, then $\chi(x)$ stays bounded and leaves every compact subset of $H$, so $\chi_2(x)\to0$. This remains true where the surface touches itself.
+
+\subsection{The energy identity}
+We identify $\R^2$ with $\C$. Let $G:\Omega\to H$ be the conformal map with
+\[ G(z)=z+\frac bz+O(|z|^{-2})\quad(z\to\infty),\qquad b\in\R. \]
+It exists by the Riemann mapping theorem and Schwarz reflection across the two boundary rays of $\Omega$ outside $B_{R_0}$. Let $F=G^{-1}:H\to\Omega$, so $F(\zeta)=\zeta-b/\zeta+O(|\zeta|^{-2})$. Write
+\begin{equation}\label{K}
+K=\lambda^{-2}-\lambda^2>0,\qquad \chi^*=\Bigl(\frac{\Re G}{\lambda},\ \lambda\Im G\Bigr),\qquad \eta=\chi-\chi^* .
+\end{equation}
+
+\begin{proposition}[Energy identity]\label{identity}
+For every $\psi\in\cA$,
+\[ 2\Delta E_\lambda(\psi)=\int_\Omega|\nabla\eta|^2\dd x-K\int_H|F'(\zeta)-1|^2\dd A(\zeta) . \]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $\pi b=\int_H|F'-1|^2$.} Put $h=F'-1=b\zeta^{-2}+O(|\zeta|^{-3})$ and $H_R=H\cap B_R$. For large $R$, $\Omega\cap B_R$ and $H_R$ have the same area, because $\varphi$ preserves area and equals $F_0X$ at large distance. The curve $F(Re^{i\theta})$, $-\pi<\theta<0$, differs from the circle by a radial displacement $-(b/R)\cos2\theta+O(R^{-2})$. Since $\int_{-\pi}^0\cos2\theta\dd\theta=0$, the area of $F(H_R)$ is $|H_R|+o(1)$, that is, $\int_{H_R}(|F'|^2-1)\to0$. On the other hand, $\Re h=\partial_1\Re(F-\zeta)$. Integrating over $H_R\cap\{\Im\zeta<-\varepsilon\}$ and letting $\varepsilon\to0$, only the arc contributes, and
+\[ \int_{H_R}\Re h\dd A=-\int_{-\pi}^0b\cos^2\theta\dd\theta+o(1)=-\frac{\pi b}2+o(1) . \]
+Since $|F'|^2-1=2\Re h+|h|^2$, the claim follows as $R\to\infty$.
+
+\emph{Step 2: expansion.} Let $\Omega_R=\Omega\cap B_R$. As in Step 1, now for $G$, $\int_{\Omega_R}(|G'|^2-1)\to0$. Since $|\nabla\chi^*|^2=(\lambda^2+\lambda^{-2})|G'|^2$, \eqref{inverse} gives
+\[ 2\Delta E_\lambda=\int_{\Omega_R}|\nabla\eta|^2\dd x+2\int_{\Omega_R}\nabla\chi^*:\nabla\eta\dd x+o(1). \]
+\emph{Step 3: the cross term.} The functions $\chi_2$ and $\Im G$ tend to $0$ at $\partial\Omega$, so $\eta_2$ does too. As $\Im G$ is harmonic, testing with the truncations $\max(\eta_2-\varepsilon,0)$ and $\min(\eta_2+\varepsilon,0)$, which vanish near $\partial\Omega$, and letting $\varepsilon\to0$ gives
+\[ \int_{\Omega_R}\nabla\chi^*_2\cdot\nabla\eta_2\dd x=\int_{\text{arc}}\partial_r\chi_2^*\,\eta_2\dd s . \]
+For the first component, $\nabla\Re G=(\partial_2\Im G,-\partial_1\Im G)$. We replace $\Im G$ by $\min(\Im G+\varepsilon,0)$, which vanishes near $\partial\Omega$, use that a rotated gradient is divergence free, and let $\varepsilon\to0$. Again only the arc contributes. No regularity of $\partial\Omega$ is needed. On the arc $z=Re^{i\theta}$ we have, up to $O(R^{-2})$,
+\[ \eta_1=-\frac{b\cos\theta}{\lambda R},\quad \eta_2=\frac{\lambda b\sin\theta}{R},\quad \partial_r\chi^*_1=\frac{\cos\theta}\lambda,\quad \partial_r\chi_2^*=\lambda\sin\theta . \]
+Hence the cross term tends to $2\int_{-\pi}^0(-\lambda^{-2}b\cos^2\theta+\lambda^2b\sin^2\theta)\dd\theta=-\pi bK$. Together with Step 1 this is the claim.
+\end{proof}
+
+The identity separates two effects. The proof does not use $\det\nabla\chi=1$ after \eqref{inverse}. So consider the right side of \eqref{inverse} for all maps $\chi$ with $\chi_2=0$ on $\partial\Omega$ and $\chi(x)=F_0^{-1}x$ outside a bounded set, without the constraint on the determinant. Its infimum is $-K\int|F'-1|^2$, and it is approached by joining $\chi^*$ to $F_0^{-1}x$ at larger and larger distances. The term $\int|\nabla\eta|^2$ is the price of incompressibility.
+
+\subsection{A pointwise criterion}\label{sec:crit}
+From now on $\eta$ also denotes $\eta\circ F$, a map on $H$ with coordinates $\zeta=x+iy$, $y<0$. The Dirichlet integral does not change. Let
+\[ D=\operatorname{diag}(\lambda^{-1},\lambda),\qquad h=F'-1,\qquad L=\log F'=\tau+i\theta,\qquad t=|F'|=e^\tau, \]
+with the branch of $L$ that vanishes at infinity. Since $\chi^*\circ F=D\zeta$ and $\det\nabla\chi=1$, the matrix $m=\nabla\eta$, $m_{ij}=\partial_j\eta_i$, satisfies
+\begin{equation}\label{constraint}
+\det(D+m)=t^2\quad\text{almost everywhere.}
+\end{equation}
+
+If \eqref{constraint} is the only information used about $m$ at a point, much is lost, because the values of $m$ at different points are related: $m$ is a gradient. We keep part of this relation by adding to the energy the divergence of a vector field that is written in terms of $F$ and $\eta$ and is therefore available for every region $\Omega$. The field depends on three local quantities: $\tau$, $\theta$ and
+\[ e=\frac{\eta_2}{y} . \]
+Since $\chi$ maps $\Omega$ into $H$, we have $\chi_2=\lambda y+\eta_2<0$, that is,
+\begin{equation}\label{eineq}
+e>-\lambda .
+\end{equation}
+The number $\lambda+e$ is the ratio of the depth of a material point to its depth in the conformal coordinate. The derivatives of the three quantities are expressed by $m$ and by
+\[ v=v_1+iv_2=y\,L'=y\,\frac{F''}{F'} . \]
+Indeed, for a function $f(\tau,\theta,e)$ we have $y\,\partial_xf=\delta_xf$ and $y\,\partial_yf=\delta_yf$ with
+\begin{equation}\label{chain}
+\delta_xf=v_1f_\tau+v_2f_\theta+m_{21}f_e,\qquad \delta_yf=-v_2f_\tau+v_1f_\theta+(m_{22}-e)f_e ,
+\end{equation}
+where subscripts denote derivatives. At infinity $h,\tau,\theta,e,v$ and $m$ are $O(|\zeta|^{-2})$. For $e$ this holds because $F$ extends by reflection across the real axis near infinity, so the expansion of $F-\zeta$ has real coefficients and $\eta_2=\lambda\Im(F-\zeta)$ is $y$ times a function that is $O(|\zeta|^{-2})$.
+
+\begin{lemma}\label{koebe}
+On $H$ we have $|v-i|\le2$, that is, $|v|^2-2v_2-3\le0$.
+\end{lemma}
+\begin{proof}
+Let $\zeta_0=x_0+iy_0\in H$. A M\"obius map of the unit disc onto $H$ has the form $T(\omega)=\zeta_0+2iy_0(\omega+\omega^2+\cdots)$. The function $F\circ T$ is univalent, and after normalization its second Taylor coefficient is $1+iy_0F''(\zeta_0)/F'(\zeta_0)=1+iv$. By Bieberbach's inequality \cite{Duren}, $|1+iv|\le2$.
+\end{proof}
+
+\paragraph{The multipliers.} Let $q,W,Z,S_1,S_2,G_1,G_2$ be functions of $(\tau,\theta,e)\in\R^2\times(-\lambda,\infty)$, let $p\ge0$ be a function of $(\tau,\theta)$, and let $\gamma\in\R$. We assume the following.
+\begin{itemize}
+\item $q$ and $p$ are Borel measurable and locally bounded. The other functions are locally Lipschitz, and jointly $C^1$ in $(\tau,\theta,e)$ away from finitely many planes $\tau=\text{const}$ or $\theta=\text{const}$.
+\item $S_1,S_2$ are bounded, $|W|+|Z|\le C(1+\tau^2+|e|)$ and $|G_1|+|G_2|\le C(1+|\tau|)$.
+\item Near the origin $p=0$, the functions $W,Z,S_1,S_2,G_1,G_2$ are $C^{1,1}$, and with $|\cdot|=|(\tau,\theta,e)|$
+\begin{equation}\label{origin}
+\begin{gathered}
+W=w\tau+O(|\cdot|^2),\qquad Z=z\theta+O(|\cdot|^2),\qquad G_2=\tfrac12(z-w)+O(|\cdot|),\\
+q,\,S_1,\,S_2,\,G_1=O(|\cdot|),\qquad \gamma=2K-w
+\end{gathered}
+\end{equation}
+for some $w,z\in\R$.
+\end{itemize}
+With $\nabla^\perp u=(\partial_yu,-\partial_xu)$ consider the field
+\begin{equation}\label{field}
+j=y\,(Z,W)+y\,S_1\nabla^\perp\eta_1+y\,S_2\nabla^\perp\eta_2+y^2G_1\nabla^\perp\tau+y^2G_2\nabla^\perp\theta .
+\end{equation}
+Since $\operatorname{div}(\Phi\nabla^\perp u)=\partial_x\Phi\,\partial_yu-\partial_y\Phi\,\partial_xu$, no second derivatives occur in $\operatorname{div}j$. This formula holds in the sense of distributions for locally Lipschitz $\Phi$ and $u$, as one sees by mollifying $u$. So $j$ and $\operatorname{div}j$ are locally bounded in $H$, and the divergence theorem holds on $\{y<-\varepsilon\}\cap B_R$ for almost every $\varepsilon$ and $R$. By \eqref{chain} and $y\nabla^\perp\tau=(-v_2,-v_1)$, $y\nabla^\perp\theta=(v_1,-v_2)$,
+\begin{equation}\label{divj}
+\begin{aligned}
+\operatorname{div}j={}&W+\delta_yW+\delta_xZ+m_{12}\,\delta_xS_1-m_{11}(S_1+\delta_yS_1)+m_{22}\,\delta_xS_2-m_{21}(S_2+\delta_yS_2)\\
+&-v_2\,\delta_xG_1-v_1(2G_1+\delta_yG_1)+v_1\,\delta_xG_2-v_2(2G_2+\delta_yG_2).
+\end{aligned}
+\end{equation}
+In the terms with $G_1$ and $G_2$ the products $v_1v_2$ cancel. Finally put
+\begin{equation}\label{Qform}
+\mathcal Q=|m|^2+q\,\bigl(t^2-\det(D+m)\bigr)-K(t^2-1)+\gamma(t\cos\theta-1)+p\,(|v|^2-2v_2-3)+\operatorname{div}j ,
+\end{equation}
+where $t=e^\tau$ and $\operatorname{div}j$ stands for the right side of \eqref{divj}. For fixed $(\tau,\theta,e)$ this is a quadratic polynomial in the six numbers $v_1,v_2,m_{11},m_{12},m_{21},m_{22}$.
+
+\begin{proposition}\label{criterion}
+Suppose that for almost every $(\tau,\theta)\in\R^2$ and every $e>-\lambda$ we have $\mathcal Q\ge0$ for all $v\in\R^2$ and $m\in\R^{2\times2}$. Then $\Delta E_\lambda(\psi)\ge0$ for all $\psi\in\cA$, and so $\lc\le\lambda$. If $\psi\in\cA$ is given and its map $F$ satisfies
+\begin{equation}\label{sp}
+|\theta|<\pi/2,\qquad |v|\le\cos\theta\qquad\text{on }H,
+\end{equation}
+then for $\Delta E_\lambda(\psi)\ge0$ the same assumption is sufficient with $|v|^2-2v_2-3$ replaced by $|v|^2-\cos^2\theta$ in \eqref{Qform}, and only for almost every $(\tau,\theta)$ with $|\theta|<\pi/2$.
+\end{proposition}
+\begin{proof}
+If $L$ is constant, then $F'\equiv1$ and the claim follows from Proposition~\ref{identity}. Otherwise $L$ is analytic and not constant, so null sets of $(\tau,\theta)$ have null preimages, and \eqref{chain} holds almost everywhere. Hence $\mathcal Q\ge0$ almost everywhere in $H$ when the multipliers are evaluated at $(\tau,\theta,e)(\zeta)$ and $v$, $m$ are the actual fields. Let $H_\varepsilon=\{y<-\varepsilon\}$. We show that there is a sequence $\varepsilon\to0$ along which
+\begin{equation}\label{lower}
+\int_{H_\varepsilon}\bigl(|\nabla\eta|^2-K|h|^2\bigr)\dd A\ \ge\ \int_{H_\varepsilon}\mathcal Q\dd A-o(1).
+\end{equation}
+The left side tends to $2\Delta E_\lambda(\psi)$ by Proposition~\ref{identity}, so this proves the claim.
+
+The term of $\mathcal Q$ with $q$ vanishes by \eqref{constraint}, and the term with $p$ is nonpositive by Lemma~\ref{koebe}, or by \eqref{sp} in the second case. Since $t^2-1=|h|^2+2\Re h$ and $\Re h=t\cos\theta-1$,
+\[ -K(t^2-1)+\gamma(t\cos\theta-1)=-K|h|^2-w\Re h . \]
+It remains to show that the integral of $\operatorname{div}j-w\Re h$ over $H_\varepsilon$ is $o(1)$ along a sequence.
+
+\emph{Linear part.} Let $j_0=y\,(z\theta,w\tau)+\frac12(z-w)y^2\nabla^\perp\theta$ be the part of $j$ that is linear in $(\tau,\theta)$. By the Cauchy--Riemann equation $\partial_y\tau=-\partial_x\theta$ we have $\operatorname{div}j_0=w\tau$, so
+\[ \operatorname{div}j_0-w\Re h=w\Re(\log F'-h). \]
+This is the real part of a holomorphic function that is $O(|\zeta|^{-4})$ at infinity. Its integral over every horizontal line is zero, and so is its integral over $H_\varepsilon$.
+
+\emph{Infinity.} By \eqref{origin} and the $C^{1,1}$ regularity near the origin, $j-j_0=O(|y||\zeta|^{-4})$ and $\operatorname{div}(j-j_0)=O(|\zeta|^{-4})$ at infinity. So $\operatorname{div}(j-j_0)$ is integrable over $H_\varepsilon$ and the flux of $j-j_0$ through large half-circles tends to zero.
+
+\emph{The line $y=-\varepsilon$.} It remains to estimate the flux of $j-j_0$ through this line, which is well defined for almost every $\varepsilon$. For $|x|>R$, with $R$ large and fixed, it is $O(\varepsilon)$. The $y$-component of $j$ is
+\[ y\,\bigl(W-S_1m_{11}-S_2m_{21}-G_1v_1-G_2v_2\bigr). \]
+By Lemma~\ref{koebe}, $|v|\le3$. The $y$-component of $j_0$ is $y\,(w\tau-\frac12(z-w)v_2)$ and satisfies the same bound as that of $j$. So for $|x|\le R$ the flux is at most
+\[ C\varepsilon\int_{|x|\le R}\bigl(1+\tau^2+e^2+|\nabla\eta|^2\bigr)(x,-\varepsilon)\dd x . \]
+Since $|\partial_y\tau|\le3/|y|$, we have $|\tau|\le C(1+|\ln\varepsilon|)$ there, and this part tends to zero. The function $\eta_2$ tends to $0$ at the free surface, so Hardy's inequality gives $\int_He^2\le4\int_H|\partial_y\eta_2|^2$. Hence $g(\varepsilon)=\int(e^2+|\nabla\eta|^2)(x,-\varepsilon)\dd x$ is integrable on $(0,\infty)$. As $\int_0d\varepsilon/\varepsilon=\infty$, there is a sequence $\varepsilon\to0$ with $\varepsilon g(\varepsilon)\to0$, and it can be chosen in the set of full measure where the flux is defined.
+\end{proof}
+
+\paragraph{Three scalar conditions.}
+For fixed $(\tau,\theta,e)$ the variables $m$ and $v$ can be eliminated by hand. Put $r=\frac12(q+\partial_eS_1)$. The part of $\mathcal Q$ that is quadratic in $m$ is $|m|^2-2r\det m$, which is positive definite if and only if $|r|<1$. After minimization over $m$, the part that is quadratic in $v$ is $\Delta|v|^2$ with
+\begin{gather*}
+\Delta=p-\partial_\theta G_1+\partial_\tau G_2-\frac{a_1^2+a_2^2+b_1^2+b_2^2+2r(a_1b_2-a_2b_1)}{1-r^2},\\
+a_1=-\tfrac12\partial_\theta S_1,\quad a_2=\tfrac12\partial_\tau S_1,\quad b_1=\tfrac12(\partial_eG_2-\partial_\theta S_2),\quad b_2=\tfrac12(\partial_\tau S_2-\partial_eG_1).
+\end{gather*}
+So $\mathcal Q>0$ for all $v$ and $m$ if and only if three numbers are positive: $1-r^2$, $\Delta$, and the minimum of $\mathcal Q$ over $v$ and $m$, which is then an explicit rational expression. The programs described below do not use this reduction.
+
+\begin{remark}
+The method is a form of the pointwise dual relaxation of integral variational problems \cite{CBFG}, in which divergences are added to an integrand until it is nonnegative. In mechanical terms it is an argument with complementary energy: $q$ is a pressure, and $S_1$, $S_2$ are stress functions of self-equilibrated stress fields. What is special here is that these fields are given explicitly by the conformal map and the relative depth of the material point, for all deformed shapes at once. The impenetrability of matter enters twice, through Lemma~\ref{koebe} and through \eqref{eineq}.
+\end{remark}
+
+\subsection{A computer-free proof up to 6\% strain}\label{sec:hand}
+\begin{theorem}\label{hand}
+$\lc\le0.94$.
+\end{theorem}
+\begin{proof}
+We use functions of $\tau$ only. Take $Z=S_1=S_2=G_1=0$, $\gamma=0$, $q=-2n(\tau)$ with $-1<n<1$, and for a function $V(\tau)$ with $V''\ge0$ that vanishes near $0$
+\[ W=2K\tau+V-V',\qquad G_2=-K-\tfrac12V',\qquad p=\tfrac12V'' . \]
+Then \eqref{origin} holds with $w=2K$ and $z=0$. By \eqref{divj}, $\operatorname{div}j=W-v_2(W'+2G_2)+|v|^2G_2'=W+v_2V''-\frac12|v|^2V''$, so the terms with $v$ cancel in \eqref{Qform}, and
+\[ \mathcal Q=|m|^2-2n\bigl(t^2-\det(D+m)\bigr)-K(t^2-1-2\tau)+V-V'-\tfrac32V'' . \]
+Put $\sigma=(\lambda^{-1}-\lambda)^2$. The quadratic form $|m|^2+2n\det m$ is positive definite, and minimizing over $M=D+m$, where the minimizer is diagonal, gives
+\begin{equation}\label{dual}
+|M-D|^2+2n\det M-2nt^2\ \ge\ \sigma+2-\frac{\sigma+2-2n}{1-n^2}-2nt^2=2n(1-t^2)-\frac{2n^2}{1+n}-\frac{\sigma n^2}{1-n^2}=:d_n(t).
+\end{equation}
+So it is enough that
+\begin{equation}\label{odeineq}
+d_n(t)-K(t^2-1-2\ln t)+V-V'-\tfrac32V''\ \ge\ 0\qquad\text{for almost every }\tau=\ln t .
+\end{equation}
+
+Let $\lambda=0.94$. Then $K=0.24813\ldots$ and $\sigma=0.01533\ldots$. Take $V''=\frac15$ for $\tau<-\ln2$ and $V=0$ for $\tau\ge-\ln2$. With $\omega=-\ln2-\tau$ we have $V=\omega^2/10$ and $V'=-\omega/5$ for $\omega>0$. Take $n=1/t-1$ for $t>0.6$ and $n=\frac45$ for $t\le0.6$. Then
+\begin{equation}\label{two}
+d_n(t)=(1-t)^2\Bigl[2-\frac{\sigma}{2t-1}\Bigr]\ (t>0.6),\qquad d_n(t)=a-\tfrac85t^2,\quad a=\tfrac89-\tfrac{16}9\sigma=0.8616\ldots\ (t\le0.6).
+\end{equation}
+
+\emph{The range $t>\frac12$.} Here $V=0$. Write $\mathcal R$ for the left side of \eqref{odeineq}.
+The function $f(t)=(t^2-1-2\ln t)/(1-t)^2$, with $f(1)=2$, is decreasing: $(1-t)^3f'(t)=N(t):=2t-\frac2t-4\ln t$, and $N(1)=0$, $N'(t)=2(1-\frac1t)^2\ge0$.
+If $t>0.6$, then $f(t)\le f(0.6)<2.4$ and $\sigma/(2t-1)<5\sigma$, so $\mathcal R\ge(1-t)^2(2-5\sigma-2.4K)\ge0$.
+If $\frac12<t\le0.6$, then $t^2-1-2\ln t$ is decreasing in $t$ and at most $2\ln2-\frac34<0.6364$, so $\mathcal R\ge a-0.576-0.6364K>0.12$.
+
+\emph{The range $t\le\frac12$.} With $t^2=\frac14e^{-2\omega}$ and $-\tau=\ln2+\omega$, \eqref{odeineq} reads
+\[ \Phi(\omega)=a-\tfrac85t^2-K(t^2-1+2\ln2+2\omega)+\tfrac15\Bigl(\tfrac{\omega^2}2+\omega-\tfrac32\Bigr)\ge0\qquad(\omega\ge0). \]
+At $\omega=0$, $\Phi(0)\ge a-0.4-0.6364K-0.3>0.0037$. Further,
+\[ \Phi'(\omega)=\tfrac12\bigl(\tfrac85+K\bigr)e^{-2\omega}+\tfrac15+\tfrac\omega5-2K\ \ge\ \tfrac1{10}\bigl[1+\ln(8+5K)\bigr]+\tfrac15-2K>0.02, \]
+where the first inequality is the minimum over $\omega\in\R$ and the second uses $8+5K>9$ and $\ln9>2.19$. So $\Phi>0$.
+\end{proof}
+
+With better functions of $\tau$ alone, \eqref{odeineq} can be verified by interval arithmetic for $\lambda=0.913$ (program \texttt{certify\_injective.py}). This is close to the limit of functions of $\tau$ alone in this form. Multiply \eqref{odeineq} by $e^{r\tau}$ with $r=(1+\sqrt7)/3$ and integrate over $\tau<0$. Since $V''\ge0$ and $V$ vanishes near $0$, the terms with $V$ contribute at most zero. The condition that remains fails at $\lambda=0.912$ for every choice of $n$, by a numerical evaluation of the integral. To go further we use functions of all three variables, including the stress functions $S_1,S_2$.
+
+\subsection{Stability up to \stabpct\% strain}
+\begin{theorem}[computer-assisted]\label{cert}
+$\lc\le\stab$.
+\end{theorem}
+\begin{proof}
+Let $\lambda=\stab$, so $K=\Kval\ldots$. We apply Proposition~\ref{criterion}. On the box
+\[ -3\le\tau\le\tfrac{51}{32},\qquad|\theta|\le4,\qquad \ezero\le e\le3 \]
+the functions $q,W,Z,S_1,S_2,G_1,G_2,p$ are tensor products of cubic splines on $13\times14\times3$ cells with rational coefficients; $S_2$ and $p$ do not depend on $e$. Note that $\ezero<-\lambda$. The coefficients are obtained from the file \texttt{\certfile} by normalizing the functions in rational arithmetic so that \eqref{origin} holds exactly: constants are subtracted from $q$, $W$, $S_1$ and $G_2$, and a multiple of $e$ from $W$. The coefficients of $p$ are nonnegative, and $p=0$ in the cells next to the origin. For $\tau$ or $\theta$ outside its interval each function takes the value at the nearest point of the interval. For $e>3$ the functions are independent of $e$, except $W$, which continues linearly in $e$ with a slope that is the same number for all $(\tau,\theta)$. The normal derivatives at the faces are such that all functions are $C^1$ after this extension.
+
+The functions $q,W,S_1,G_2,p$ are even in $\theta$ and $Z,S_2,G_1$ are odd. So $\mathcal Q$ is unchanged when $\theta,v_1,m_{12},m_{21}$ change sign, and we may assume $\theta\ge0$. For $e\ge3$ the quantities $W-eW_e$ and $W_e$ do not depend on $e$, and $\mathcal Q$ is the same as at $e=3$. So we may also assume $-\lambda\le e\le3$.
+
+Write $\mathcal Q$ as a quadratic form in $(1,v,m)\in\R^7$. We have to show that its symmetric $7\times7$ matrix is positive semidefinite. The values of $(\tau,\theta)$ are divided as follows; $e$ runs through $[-\lambda,3]$ in all cases.
+\begin{enumerate}
+\item[(1)] The box without a neighbourhood of the origin. It is covered by small boxes. On each of them the matrix is enclosed by its first-order Taylor polynomial with a bound for the remainder, and the smallest eigenvalue of the enclosure is bounded below by a positive number.
+\item[(2)] The cube $|\tau|,|\theta|,|e|\le2^{-14}$. The matrix degenerates at the origin, where the entry of $1\cdot1$ vanishes to second order and those of $1\cdot v$ and $1\cdot m$ to first order. By Taylor's formula with integral remainder $\mathcal Q$ is a quadratic form in $(\tau,\theta,e,v,m)\in\R^9$ with coefficients in small intervals. It is positive definite, separately for each choice of the signs of $\tau$ and $e$.
+\item[(3)] $\tau\le-3$, $|\theta|\le4$. The functions do not depend on $\tau$, and the matrix is affine in $(t^2,t\cos\theta)$. It is enough to check the corners of a rectangle that contains these two numbers.
+\item[(4)] $\tau\ge\frac{51}{32}$, $|\theta|\le4$. After division of the first row and column by $t$, the matrix depends on $\theta$, $e$ and $1/t\in[0,e^{-51/32}]$, and is treated as in (1). The value $1/t=0$ is included.
+\item[(5)] $|\theta|\ge4$, $-3\le\tau\le\frac{51}{32}$. The functions do not depend on $\theta$, and the angle in $\cos\theta$ is allowed to take all values.
+\item[(6)] The remaining corners, where the functions depend on $e$ only. They are treated as in (3) and (4).
+\end{enumerate}
+All these checks succeed (program \texttt{verify3.py}).
+\end{proof}
+
+A second program, written separately, repeats the proof with other enclosures: positivity is tested by $LDL^T$ factorization in interval arithmetic with directed rounding, the elementary functions are computed from their series with remainder bounds, and no floating-point eigenvalues are used. The first program assumes that the exponential and trigonometric functions and the eigenvalue routine of the numerical library have the accuracy stated in the program; the second does not. The second program confirms all six parts.
+
+The multipliers were found by semidefinite programming: for spline functions with unknown coefficients the condition $\mathcal Q\ge0$ at finitely many points $(\tau,\theta,e)$ is a system of linear matrix inequalities. This search is not part of the proof.
+
+\subsection{Surfaces without overhang}\label{sec:graph}
+\begin{lemma}\label{angle}
+If $\Omega$ satisfies \eqref{nooverhang}, then $\Re F'>0$ on $H$, and \eqref{sp} holds.
+\end{lemma}
+\begin{proof}
+For $s>0$ the function $g_s=F^{-1}(F-is)$ is defined and holomorphic on $H$ with values in $H$, because $\Omega-is\subset\Omega$. Let $u=\Im g_s-\Im\zeta$. It is harmonic. As $\Im g_s<0$, the upper limit of $u$ at every point of the real axis is at most $0$. At infinity $g_s=\zeta-is+o(1)$, so $u\to-s$. By the maximum principle $u\le0$. For fixed $\zeta$ and $s\to0$ we have $g_s=\zeta-is/F'(\zeta)+O(s^2)$. Therefore $-\Re(1/F')\le0$, that is, $\Re F'\ge0$. The harmonic function $\Re F'$ tends to $1$ at infinity, so by the minimum principle it has no zero. Since $H$ is simply connected and $\theta\to0$ at infinity, $|\theta|<\pi/2$ follows.
+
+So $F'$ maps $H$ into the right half-plane. By the Schwarz--Pick inequality for maps between half-planes,
+\[ \frac{|F''(\zeta)|}{2\Re F'(\zeta)}\le\frac1{2|y|},\qquad\text{that is,}\qquad |yF''|\le\Re F'=t\cos\theta . \]
+Division by $t=|F'|$ gives $|v|\le\cos\theta$.
+\end{proof}
+The proof uses only $\Im g_s<0$ and no boundary values of $F$, so the lemma applies to regions with slits. The bound on $v$ is stronger than Lemma~\ref{koebe}, because $2(|v|^2-\cos^2\theta)-(|v|^2-2v_2-3)=|v+i|^2+2\sin^2\theta\ge0$. Its constant is sharp: for a vertical slit, $F'=\zeta/\sqrt{\zeta^2-1}$, equality is approached at the tip.
+
+\begin{proposition}[computer-assisted]\label{certgraph}
+If $\lambda\ge\stabg$, $\psi\in\cA$ and $\Omega=F_0\psi(H)$ has no overhang, then $\Delta E_\lambda(\psi)\ge0$.
+\end{proposition}
+\begin{proof}
+The matrix $F_0$ is diagonal and maps vertical lines to vertical lines. So \eqref{nooverhang} holds for $F_0\psi(H)$ if and only if it holds for $\psi(H)$, and the condition does not depend on $\lambda$. By \eqref{split}, $\Delta E_\lambda(\psi)\ge0$ for one $\lambda$ implies the same for every larger $\lambda$ with this $\psi$. It is therefore enough to consider $\lambda=\stabg$, where $K=1.6243\ldots$
+
+By Lemma~\ref{angle} and the last statement of Proposition~\ref{criterion} it is enough to have $\mathcal Q\ge0$ for $|\theta|<\pi/2$, with $p\,(|v|^2-\cos^2\theta)$ in place of the term with $p$ in \eqref{Qform}. We use multipliers of the same form and on the same cells as in the proof of Theorem~\ref{cert}, except that the first node in $e$ is $-\frac{45}{64}<-\lambda$. The coefficients are in the file \texttt{certificate\_069\_no\_overhang.json} and are normalized in the same way. By the symmetry in $\theta$ and since nothing changes for $e\ge3$, the matrix has to be checked for $0\le\theta\le\frac{101}{64}$ and $-\lambda\le e\le3$; note that $\frac{101}{64}>\frac\pi2$. The parts (1)--(4) of the proof of Theorem~\ref{cert}, restricted to these angles, cover all $\tau\in\R$, and the parts (5) and (6) are not needed. All checks succeed (program \texttt{verify5.py}).
+\end{proof}
+The second program described after Theorem~\ref{cert}, with the same changes, confirms this result.
+
+\begin{proof}[Proof of Theorem~\ref{graph}]
+The first statement is Proposition~\ref{certgraph}. For the second we use the creases of Section~\ref{unstable}. The image of the crease $\psi^*$ of Proposition~\ref{ineq} is the region below a graph with a vertical slit removed, which reaches from the tip up to the graph. The image of the smooth crease of Theorem~\ref{smooth} is the region below a graph (Appendix~\ref{appsmooth}, Step~5). Both regions have no overhang, and Theorem~\ref{smooth} gives a negative energy for every $\lambda\le\unst$.
+\end{proof}
+
+\section{The unstable side}\label{unstable}
+\subsection{The crease}
+We use polar coordinates with $X_1=R\sin\Theta$, $X_2=-R\cos\Theta$ and $s=\ln R$, and construct $\psi$ on the right half $Q=\{0\le\Theta\le\pi/2\}$. It is extended by $\psi_1(-X_1,X_2)=-\psi_1$ and $\psi_2(-X_1,X_2)=\psi_2$. Let
+\begin{equation}\label{crease}
+\psi_1=R(\sin\Theta+U),\qquad \psi_2=-R\cos\Theta+W,
+\end{equation}
+where $U$ and $W$ are $C^1$ piecewise bicubic functions of $(s,2\Theta/\pi)$ on a grid of $36\times10$ cells covering $-4\le s\le7$. The nodes and coefficients are dyadic rationals, stored in the file \texttt{crease\_map.npz}. The exceptions are one row of coefficients, fixed by the matching at $s=-4$, and one coefficient $k$ of $W$, fixed by the area condition below. On the axis $U(s,0)=0$ exactly, so $\psi_1=0$ there and the extension is continuous. The functions have the following properties.
+\begin{enumerate}
+\item[(a)] $U=-1$ for $\Theta=\pi/2$, $s\le0$. The two parts $0<|X_1|\le1$ of the free surface are folded onto the segment $\psi_1=0$ and touch each other.
+\item[(b)] For $s\le-4$ the map is a self-similar fold with tip at $(0,-h)$, $h\approx1.396$: $U$ depends only on $\Theta$ and $W+h$ is $R$ times a function of $\Theta$.
+\item[(c)] $U=W=0$ for $s\ge7$, with $C^1$ matching.
+\item[(d)] The Jacobian $J=\det\nabla\psi$ satisfies $J\ge0.988$.
+\item[(e)] $\partial_R\psi_1>0$ on the free surface $\Theta=\pi/2$, $s>0$.
+\item[(f)] At the end $R=1$, $\Theta=\pi/2$ of the contact segment $\psi_2=-0.8406\ldots>-h$.
+\end{enumerate}
+The free surface folds into a symmetric crease with vertical self-contact; for pictures of creases see \cite{HZS,HM11}.
+
+\subsection{Exact incompressibility}
+The Jacobian $J$ is close to $1$ but not equal to it. We correct this by a change of variables in the reference configuration. The existence of maps with prescribed Jacobian is classical \cite{Moser,DM}; the explicit form below uses only integration along rays, in the spirit of the mixed polar construction in \cite{LR}. Let
+\begin{equation}\label{M}
+a(s)=\frac2\pi\int_0^{\pi/2}J\dd\Theta,\qquad \hat R^2=2\int_0^RaR'\dd R',\qquad \hat\Theta=\frac1a\int_0^\Theta J\dd\Theta',
+\end{equation}
+and let $M:(R,\Theta)\mapsto(\hat R,\hat\Theta)$. In orthonormal polar frames, with $\kappa=\hat R/R$,
+\[ \nabla M=\begin{pmatrix}a/\kappa&0\\ \kappa\,\partial_s\hat\Theta&\kappa J/a\end{pmatrix},\qquad \det\nabla M=J . \]
+$M$ maps the axis $\Theta=0$ and the free surface $\Theta=\pi/2$ to themselves.
+
+For $s\ge7$ we have $J=1$, and $M=\id$ there if and only if $\int_Q(J-1)\dd X=0$. For fixed $U$ this integral is an affine function of the coefficient $k$, with slope about $0.140$. Hence there is a unique root, which is enclosed in an interval; it differs from the stored value by about $8\times10^{-6}$. For $s\le-4$, $J$ depends only on $\Theta$ and $M$ is homogeneous of degree one, so $M$ is bi-Lipschitz up to the tip. Define
+\[ \psi^*=\psi\circ M^{-1}. \]
+Then $\psi^*$ is Lipschitz, $\det\nabla\psi^*=1$ almost everywhere, and $\psi^*=\id$ for $R\ge e^7$.
+
+\subsection{Injectivity}
+It suffices to consider $\psi$. On the axis $\psi_1=0$, and since $J>0$, $\psi_2$ is strictly monotone; it decreases with $R$, because $\psi=\id$ for $s\ge7$. On the contact segment $\psi_2$ is strictly monotone for the same reason. It starts from the value $-h$ at the tip and by (f) it is larger at the other end, so it increases. By (e), the rest of the free surface is mapped to a graph over $\{\psi_1>0\}$. So the boundary of $Q$ is mapped onto a simple curve $\Gamma$, up to the point at infinity, consisting of the part of the axis below the tip, the contact segment above the tip, and the graph. The map is the identity for $s\ge7$, and $J>0$. We apply degree theory in $Q\cap B_R$ with $R$ large, whose boundary is mapped onto the Jordan curve formed by a part of $\Gamma$ and an arc of $\partial B_R$. Since $R$ is arbitrary, each point below $\Gamma$ in $\{\psi_1>0\}$ has exactly one preimage in the interior of $Q$ and each point on the other side has none. No interior point is mapped to $\Gamma$, since otherwise, $\psi$ being open, a point on the other side would have a preimage. So $\psi$ is injective in the interior of $Q$ with image in $\{\psi_1>0\}$. The images of the two halves meet only on the axis and along the contact. Hence $\psi^*\in\cA$.
+
+\subsection{Energy}
+Changing variables by $M$, for $i=1,2$ and with $f=\partial_R\psi_i$, $g=R^{-1}\partial_\Theta\psi_i$,
+\begin{equation}\label{energy}
+\int_Q|\nabla\psi_i^*|^2\dd X=\int_QJ\Bigl[\kappa^2\Bigl(\frac fa-\frac{g\,\partial_s\hat\Theta}J\Bigr)^2+\frac{g^2a^2}{\kappa^2J^2}\Bigr]\dd X .
+\end{equation}
+To obtain $A$ and $B$ one subtracts $\int_QJ=\int_Q1$.
+
+\begin{proposition}[computer-assisted]\label{ineq}
+For the map $\psi^*$, with integrals over the half $Q$,
+\[ A\in[5.1440031,\,5.1440073],\qquad B\in[-0.9036891,\,-0.9036869], \]
+and $\lambda^4A+B\le-5.3\times10^{-5}$ for $\lambda=\unst$. Hence $\lc>\unst$.
+\end{proposition}
+\begin{proof}
+On each cell the integrand, including the nested integrals in \eqref{M}, is analytic. We integrate by Gauss quadrature. The quadrature error is bounded by the supremum of the integrand on complex ellipses around the cell, and all rounding errors are propagated in ball arithmetic (program \texttt{certify.py}). Properties (a)--(e) and the root $k$ are verified in the same computation or by exact rational subdivision. The value in (f) is a rational number obtained directly from the coefficients, and it does not depend on $k$.
+\end{proof}
+
+A second program, written separately, encloses the same integrals by a different method: bivariate Taylor polynomials with remainder bounds on each cell, integrated exactly, with all transcendental constants supplied by Arb \cite{Arb}. It gives $A\in[5.1440050,5.1440053]$, $B\in[-0.9036881,-0.9036879]$ and $\lambda^4A+B\le-5.46\times10^{-5}$ at $\lambda=\unst$. The bound (d) comes from this program. The first program assumes that the elementary functions of the numerical library are accurate to a few units in the last place; the second does not. The inequality $\lambda^4A+B<0$ fails for this crease at $\lambda=0.64741$, in agreement with $(-B/A)^{1/4}\approx0.647410$.
+
+\subsection{Smooth creases}
+The crease $\psi^*$ is only Lipschitz and touches itself. Both features can be removed.
+\begin{theorem}\label{smooth}
+There is $\psi\in\cAs$ with $\Delta E_\lambda(\psi)<0$ for all $0<\lambda\le\unst$. Hence $\lcs>\unst$.
+\end{theorem}
+The proof is in Appendix~\ref{appsmooth}. The contact is opened slightly, the map is mollified, the tip is replaced by a smooth one, and the area correction \eqref{M} is applied again. Smooth approximations of this kind were constructed for their creases by Lonati and Riccobelli \cite{LR} and by Qian \cite{Qian}. Theorems~\ref{cert} and~\ref{smooth} and $\lcs\le\lc$ prove Theorem~\ref{main}.
+
+\section{Discussion}
+\paragraph{The remaining gap.} The threshold is now known rigorously to lie between $\stabpct\%$ and $\unstpct\%$ strain. All numerical evidence places it at the upper end. We solved the equilibrium equations for a symmetric crease in half-discs of increasing radius and extrapolated the ratio in \eqref{lc}. This gives a critical stretch of about $0.6475$, a strain of about $35.25\%$. This is a numerical estimate without error bound, and only symmetric single creases were considered. It agrees with the value $35.3\%$ of Hohlfeld and Mahadevan \cite{HM12}, with the uncertified value $0.647298$ reported by Qian \cite{Qian}, and with the crease of Chen and Yang \cite{CY}, whose energy changes sign at a strain between $35.268\%$ and $35.270\%$.
+
+The gap is on the stable side. By Proposition~\ref{identity}, $\lc\le\lambda$ holds if and only if, for every admissible region $\Omega$, the infimum of $\int_\Omega|\nabla\eta|^2$ over all $\eta$ such that $\chi^*+\eta$ is the inverse of a deformation $F_0\psi$, $\psi\in\cA$, with image $\Omega$ is at least $K\int_H|F'-1|^2$. Proposition~\ref{criterion} bounds this infimum from below with stress fields that depend only on $F'$ and on the relative depth $\eta_2/y$ at the same point. In floating-point experiments no multipliers of this form were found at a strain of $25\%$. The solution of the dual problem in these experiments indicates why. It resembles a crease near the axis of symmetry, but it has values of $\arg F'$ beyond $\pi/2$ and up to more than $\pi$, that is, a surface that overhangs and folds back. Lemma~\ref{koebe} is local and does not exclude that such parts of the surface penetrate each other. Theorem~\ref{graph} shows that without these shapes the same method, with the sharper bound \eqref{sp}, goes to a strain of $\stabgpct\%$. There too it seems to be close to its limit, which we estimate in floating-point arithmetic as about $31.5\%$. In the finite element phase diagram of Wang and Zhao \cite{WZ} for neo-Hookean films on neo-Hookean substrates, creases form at a strain of about $35\%$ when the two shear moduli are similar, and develop into folds only above about $45\%$. This suggests that the restriction to surfaces without overhang does not change the threshold, but it is not a proof, and a fold in the sense of \cite{WZ} need not overhang. To prove stability up to $\stabgpct\%$ for all perturbations, one would have to show that overhang does not lower the energy, or use the impenetrability of matter in a nonlocal form.
+
+\paragraph{Stability without injectivity.} If interpenetration is allowed, stability still holds up to a strain of $5.46\%$ (Theorem~\ref{noninj} in Appendix~\ref{appnoninj}, computer-assisted). The method is different from that of Section~\ref{stable}. Its first step is the same as in Qian's proof \cite{Qian}.
+
+\paragraph{Relation to the shape-factor criterion.} In \cite{SKK} the crease limit was defined by the condition that the shape factor of a crease field equals one, which gives $\lambda=\sqrt{\sqrt2-1}\approx0.6436$, a strain of $35.6\%$. That criterion concerns the configurational stability of a self-similar field and does not compare energies with the flat state. By Theorem~\ref{main}, arbitrarily small creases have lower energy than the flat state already at a strain of $\unstpct\%$. The statement in the preprint version of \cite{SKK} that the surface is stable below $35.6\%$ therefore cannot be read as energetic stability against all small creases.
+
+\paragraph{Other energies and finite thickness.} In plane strain with $\det\nabla\varphi=1$ the first two invariants of the right Cauchy--Green tensor are equal, so for a Mooney--Rivlin material nothing changes. The stability results also hold for every energy density $f(|\nabla\varphi|^2)$ with $f$ convex and nondecreasing, that is, for materials that stiffen with strain. If $c\ge0$ is a slope of a supporting line of $f$ at $|F_0|^2$, then
+\[ \int_H\bigl(f(|\nabla\varphi|^2)-f(|F_0|^2)\bigr)\dd X\ \ge\ c\int_H\bigl(|\nabla\varphi|^2-|F_0|^2\bigr)\dd X=2c\,\Delta E_\lambda(\psi)\ \ge0 . \]
+The instability result does not extend in this way, since stiffening raises the energy of a crease. All bounds also hold for a layer of finite thickness whose lower boundary is held at $\varphi=F_0X$: a perturbation of the layer extends to the half-plane by $\psi=\id$, and the crease can be scaled down to fit into the layer.
+
+\paragraph{Scope.} The results concern plane strain, the neo-Hookean energy, and a flat, homogeneously compressed half-plane without surface energy. Three-dimensional perturbations are not covered. The shear modulus is constant. The lower bounds on the critical strain do not extend to a surface layer that is stiffer than the material below it, either a bonded film \cite{CH} or a modulus that decreases exponentially with depth to a bulk value \cite{LTBT,DK}. Such a layer introduces a length, and the flat state can become linearly unstable to wrinkles of finite wavelength at a much smaller strain, which decreases as the stiffness ratio grows. This does not contradict the present results, since the homogeneous half-plane has no such length.
+
+\section*{Verification and data}
+The programs, the coefficient files, the outputs, the verification programs written by Gemini and the Lean code are available at \url{https://github.com/ssong26/Crease_Bounds}. The computer-assisted statements are Theorem~\ref{cert}, Proposition~\ref{certgraph} (and with it Theorem~\ref{graph}), Proposition~\ref{ineq} with property (d), and Theorem~\ref{noninj}. Theorem~\ref{hand} uses no computation beyond the arithmetic shown.
+
+A part of the arguments is formalized in Lean~4 with Mathlib. The main formal result is the estimate behind Theorem~\ref{hand} for smooth deformations: if $\lambda\ge0.94$, the energy change is nonnegative for every admissible deformation that is also $C^2$ in the open half-plane. Its statement contains two classical facts as hypotheses, which are not proved there: Bieberbach's inequality, and the existence of the normalized conformal map onto the deformed region. The extension to Lipschitz deformations, the computer-assisted statements and the appendices are not formalized.
+
+\section*{Human and AI contributions}
+The author selected the problem and set the goal. Claude Opus 5.6, working in several separate sessions, surveyed the literature, found the proofs, wrote the programs and drafted the manuscript. Each theorem and program was audited by a Claude session other than the one that had produced it. The audits found no fatal error; the missing details that they listed have been added here. Section~\ref{stable} and the appendices were derived again from the text by an auditing session, and Section~\ref{unstable} was audited in the form of the working notes. The inequality $|v|\le\cos\theta$ in \eqref{sp} was first suggested by the auditing session. The auditing sessions used the same AI model. For the four computer-assisted statements the auditing session also wrote a separate program. At the author's request, Gemini Neon Medium reviewed the \LaTeX{} source of two earlier versions. It reported that it derived the analytic statements again and that it did not check the numerics. It found a gap in the injectivity proof of Section~\ref{unstable}, closed here by property (f), a rounding error in the numbers of Proposition~\ref{ineq}, several omitted details, and inaccurate statements in the overview at the beginning of Section~\ref{stable}. These have been corrected, and a last check of the corrected passages found no further error. In a separate task, Gemini Neon Medium wrote its own programs from the manuscript, the coefficient files and a description of their format, without access to the programs of this paper. With interval arithmetic they confirm Theorem~\ref{cert}, Proposition~\ref{certgraph} and Proposition~\ref{ineq} with properties (a)--(f). Theorem~\ref{noninj} was checked there in floating point only. A Claude session read the code of these interval programs, compiled it again with a different compiler and obtained the same results. In a third task, Gemini Neon Medium received an anonymized copy of the manuscript with the programs and data, and was asked to refute the theorems and to vary their assumptions. It found no counterexample and no error in the proofs. The extension to other energies and to layers in the Discussion was suggested by its report. In a fourth task it looked for simplifications; the three scalar conditions in Section~\ref{sec:crit}, a shorter case distinction in the proof of Theorem~\ref{hand} and the limit $0.912$ given after it come from that report and were checked by a Claude session. The author also had the \LaTeX{} source reviewed by ChatGPT (GPT-6.2 Sol Instant), without the programs and data. It found no error in the analytic derivations that it checked and did not verify the computer-assisted statements. The paper has not been peer reviewed. The author has read the entire manuscript, has repeatedly checked the reviewers' comments against the manuscript by hand, and takes responsibility for its content. The author has not checked the programs line by line.
+
+\appendix
+\section{Proof of Theorem~\ref{smooth}}\label{appsmooth}
+We write $P=\pi/2$ and use the notation of Section~\ref{unstable}. Put
+\begin{gather*}
+F_0=\sin\Theta+U+U_s,\quad F_1=\cos\Theta+U_\Theta,\quad F_2=e^{-s}W_s-\cos\Theta,\quad F_3=\sin\Theta+e^{-s}W_\Theta,
+\end{gather*}
+so that $F_0,F_2$ are $\partial_R\psi_1,\partial_R\psi_2$, $F_1,F_3$ are $R^{-1}\partial_\Theta\psi_1,R^{-1}\partial_\Theta\psi_2$, and $J=F_0F_3-F_1F_2$. (In this appendix $F_0$ is not the matrix of Section~\ref{setting}.) $U$ is extended as an odd and $W$ as an even function of $\Theta$. The piecewise cubic $W$ satisfies $W_\Theta(s,0)=0$ only approximately, so $\nabla\psi$ may jump across the axis; the argument allows for this. The coefficient $k$ affects only $W$, and only for $0.2<s<0.7$. On the first cell with $s>0$ the Bernstein coefficients of $1+U(\cdot,P)$ are $0,0,0.0311,0.0432$ (rounded), and $\partial_R\psi_1\ge0.68$ on the free surface beyond this cell. We write $\mathcal T=\lambda^4A+B$ at $\lambda=\unst$ for the area-corrected map, so $\mathcal T<0$ for $\psi^*$.
+
+\emph{Step 1: opening the contact.} Replace the value $U=-1$ on the contact by $-(1-\delta)$ with $0<\delta<0.03$, by changing only the spline coefficients of $U$ that belong to $\Theta=P$, $s\le0$. This changes $U$ only in the cells next to $\Theta=P$ and keeps it $C^1$. Then adjust $k$ so that the total area is exact again. This is possible for small $\delta$ because the area integral is affine in $k$ with nonzero slope. All fields depend polynomially on $(\delta,k)$, so $J_\delta\to J$ uniformly and $\mathcal T_\delta\to\mathcal T$. Fix $\delta$ with $J_\delta\ge0.9$ and $\mathcal T_\delta<0$. The Bernstein coefficients on the first free cell become $\delta,\delta,0.0311,0.0432$, so there $1+U\ge\delta$ and $U_s\ge0$. Hence on the whole free surface
+\begin{equation}\label{open}
+\partial_R\psi_1\ge c_\delta>0 .
+\end{equation}
+
+\emph{Step 2: mollification.} Continue $U,W$ beyond $\Theta=P$ by the polynomials of the last cells and convolve in $(s,\Theta)$ with an even smooth kernel of width $1/m$. For $W$ do this only for $s\ge-5$, and for $s\le-5$ mollify the angular profile of the self-similar tip, joining the two by a smooth cut-off on $[-5,-4.5]$. The resulting maps $\psi_m$ are smooth on $\overline H\setminus\{0\}$, self-similar for $s\le-5$, and the identity for $s\ge7+1/m$.
+
+$U,U_s,U_\Theta,W,W_s$ are continuous and converge uniformly (with weight $e^{-s}$ at the tip), and $W_\Theta$ converges uniformly for $|\Theta|\ge1/m$. For $|\Theta|<1/m$ we have $F_0=O(1/m)$, both before and after mollification, since $F_0$ is odd in $\Theta$ with bounded $\Theta$-derivative. So $F_0F_3$ is $O(1/m)$ there, and $F_1F_2$ converges uniformly. Hence $J_m\to J_\delta$ uniformly. $\partial_sJ$ contains only the second derivatives $\partial_s^2$ and $\partial_s\partial_\Theta$ of $U$ and $W$, which are bounded and piecewise continuous. So $\partial_sJ_m$ is bounded uniformly in $m$ and converges almost everywhere. For large $m$, $J_m\ge0.8$ and \eqref{open} holds with $c_\delta/2$.
+
+\emph{Step 3: the tip.} For $s\le-5$ write $\psi_m=(0,-h)+R\rho(\sin\alpha,-\cos\alpha)$ with $\rho$ and $\alpha$ functions of $\Theta$. Then $J_m=\rho^2\alpha'\ge0.8$, so $\rho>0$, $\alpha'>0$ and $\alpha(0)=0$. For $\delta=0$ and before mollification $\alpha(P)=\pi$, because the axis points down from the tip, the contact points up by (f), and $\psi$ is injective on $Q$. By continuity $\alpha(P)$ is close to $\pi$ for small $\delta$ and large $m$, and \eqref{open} gives $\sin\alpha(P)>0$. So $\alpha(P)<\pi$.
+
+Let $\tau(s)$ be a smooth function with $\tau=0$ for $s\le\ln\epsilon-N$, $\tau=1$ for $s\ge\ln\epsilon$ and $|\tau'|\le C/N$. For $R\le\epsilon$ replace $\psi_m$ by
+\[ (0,-h)+R\rho^\tau(\sin\alpha_\tau,-\cos\alpha_\tau),\qquad \alpha_\tau=(1-\tau)\Theta+\tau\alpha . \]
+For $R\le\epsilon e^{-N}$ this is $X-(0,h)$, which is smooth at the origin. Its Jacobian and the radial derivative on the free surface are
+\begin{gather*}
+\rho^{2\tau}\bigl[(1+\tau'\ln\rho)\,\partial_\Theta\alpha_\tau-\tau'(\alpha-\Theta)\,\tau\,(\ln\rho)'\bigr],\\
+\rho^\tau\bigl[(1+\tau'\ln\rho)\sin\alpha_\tau(P)+\tau'(\alpha(P)-P)\cos\alpha_\tau(P)\bigr].
+\end{gather*}
+Since $\partial_\Theta\alpha_\tau$ has a positive lower bound and $\alpha_\tau(P)$ lies between $P$ and $\alpha(P)<\pi$, both are bounded below by positive constants if $N$ is large. The required size of $N$ depends only on $\delta$, because the bounds on $\rho,\rho',\alpha,\alpha'$ are uniform in $m$, and so is a positive lower bound on $\rho$: $0.8\le J_m\le\rho\,|\partial_\Theta(\rho e^{i\alpha})|\le C\rho$. The gradient and $\partial_sJ$ are bounded independently of $\epsilon$. Take $\epsilon=1/m$ with $m>e^5$.
+
+\emph{Step 4: area correction.} The area integral $\int_Q(J_m-1)$ is still affine in $k$, with a slope that converges to the slope for $\delta$, and it tends to $0$ at the value of $k$ from Step~1. So there is a root $k_m$ converging to that value, and the strict inequalities persist. Define $M_m$ by \eqref{M}. As $J_m$ is even in $\Theta$ and positive, $M_m$ is a bijection of $\overline H$, smooth away from $0$, with Jacobian $J_m>0$. It is the identity for $R\le\epsilon e^{-N}$, where $J_m=1$, and for $s\ge8$. So $M_m$ is a smooth diffeomorphism of $\overline H$, and $\psi_m^*=\psi_m\circ M_m^{-1}$ is smooth on $\overline H$, has determinant $1$, and is the identity outside a bounded set.
+
+\emph{Step 5: injectivity.} The argument of Section~\ref{unstable} applies. By \eqref{open} the whole free surface of $Q$ is now mapped to a graph over $\{\psi_1>0\}$ that meets the image of the axis only at the tip. So $\psi_m$ is injective on $Q$ up to its boundary, the images of the two halves meet only on the axis, and $\psi_m^*\in\cAs$. By symmetry the free surface is mapped to a graph over the whole line, and $\psi_m^*(H)=\psi_m(H)$ is the region below it. So the deformed region has no overhang.
+
+\emph{Step 6: energy.} By \eqref{energy} the energy densities are continuous functions of $F_i$, $J$, $a$, $\kappa$ and $\partial_s\hat\Theta$. These are uniformly bounded, and they converge almost everywhere to the corresponding quantities of Step~1; for $\partial_s\hat\Theta$ this uses the convergence of $\partial_sJ_m$. By dominated convergence the value of $\lambda^4A+B$ for $\psi_m^*$ tends to $\mathcal T_\delta<0$. Choose $m$ large. Since $A>0$, the same map has $\lambda^4A+B<0$ for every smaller $\lambda$. \qed
+
+\section{Stability without injectivity}\label{appnoninj}
+Let $\tilde\lambda_c$ be defined by \eqref{lc} without the requirement that $\psi$ be injective. Then $\lc\le\tilde\lambda_c$, and the numerical perturbations with overlap in \cite{LR} suggest that $\tilde\lambda_c$ is at least about $0.666$.
+\begin{theorem}[computer-assisted]\label{noninj}
+$\tilde\lambda_c\le0.9454$. So the flat state is stable up to a strain of $5.46\%$ even if interpenetration is allowed.
+\end{theorem}
+The first step of the proof uses the Beurling transform and the Bergman projection to reduce the problem to holomorphic functions. It is the same as in Qian's proof of $\tilde\lambda_c\le0.999139$ \cite{Qian}. The rest is different: the resulting inequality for holomorphic functions is written as an inequality for the counting function of values, whose square root is subharmonic.
+\subsection*{Reduction to holomorphic functions}
+Let $f=\psi_1+i\psi_2$, $f_z=1+p$, $f_{\bar z}=q$. Here $p$ and $q$ have bounded support in $\overline H$. The condition $\det\nabla\psi=1$ reads $|1+p|^2=1+|q|^2$. Since $|\nabla\psi|^2=2(|f_z|^2+|f_{\bar z}|^2)$ and $2\partial_z\psi_1=f_z+\overline{f_{\bar z}}$,
+\[ A+B=4\|q\|^2,\qquad A=\|p+\bar q\|^2, \]
+with norms in $L^2(H)$. We show $4\|q\|^2\ge cA$ with $c=0.2013$. Then $-B\le(1-c)A$, and $\tilde\lambda_c^4\le1-c<0.9454^4$.
+
+Let $\mathcal A^2(H)$ be the Bergman space of square-integrable holomorphic functions on $H$, $h$ the orthogonal projection of $p$ onto it, and $g=p-h$. Extend $q$ by zero and let $\mathcal Sq$ be its Beurling transform, an isometry of $L^2(\C)$. Then $p-\mathcal Sq$ is holomorphic in $H$, so
+\begin{equation}\label{gq}
+\|g\|\le\|q\|,\qquad g\perp h .
+\end{equation}
+This is the reduction used in \cite{Qian}. Let $\alpha=0.3232$ and $s=2.2396$. Expanding $A$ and using $2|hq|\le\alpha|h|^2+|q|^2/\alpha$, $2|gq|\le|g|^2+|q|^2$, and then \eqref{gq},
+\[ 4\|q\|^2-cA\ \ge\ x_1\|g\|^2+x_2\|q\|^2-c(1+\alpha)\|h\|^2,\quad x_1=s-2c,\ \ x_2=4-s-c\Bigl(2+\frac1\alpha\Bigr). \]
+One checks $x_2\ge0.4x_1$ and $c(1+\alpha)\le\frac e2x_1$ with $e=0.29$. Let $u=1+h$. Pointwise $|u+g|^2=1+|q|^2$. Minimizing $|g|^2+0.4|q|^2$ over all $g$ with $|u+g|\ge1$ gives
+\[ |g|^2+0.4|q|^2\ge\mu(|u|),\qquad \mu(t)=\begin{cases}(1-t)^2,&t\le1.4,\\ \frac27t^2-0.4,&t>1.4.\end{cases} \]
+It is therefore enough to prove
+\begin{equation}\label{star}
+\int_H\mu(|1+h|)\dd A\ \ge\ \frac e2\int_H|h|^2\dd A\qquad\text{for all }h\in\mathcal A^2(H).
+\end{equation}
+
+\subsection*{Reduction to a subharmonic function}
+Replacing $h$ by $h(\cdot-i\varepsilon)$ and letting $\varepsilon\to0$ at the end, we may assume that $h$ is holomorphic in a neighbourhood of $\overline H$ and tends to $0$ at infinity. The passage to the limit is justified by $|\mu(|a|)-\mu(|b|)|\le C(|a-1|+|b-1|)|a-b|$. We may also assume $h\not\equiv0$. For $w\ne1$ let
+\[ N(w)=\sum_{z\in H,\ u(z)=w}(\Im z)^2,\qquad n=\sqrt N, \]
+counted with multiplicity. The sum is finite.
+
+If $V\in C^{1,1}(\C)$ and $V(w)=O(|w-1|^2)$, Green's formula with $y^2/2$ and a change of variables give
+\begin{equation}\label{count}
+\int_HV(u)\dd A=\tfrac12\int_Hy^2(\Delta V)(u)|u'|^2\dd A=\tfrac12\int_\C N\,\Delta V\dd A .
+\end{equation}
+The boundary terms at $|x|=X$ vanish along a sequence $X\to\infty$, because $h$ and $h'$ are square integrable in every strip $-Y<y<0$. Those at $y\to-\infty$ vanish because $\int|h(x+iy)|^2\dd x$ is nondecreasing in $y$ and integrable over $y<0$, so that $y\int|h|^2\dd x\to0$, and because $\int|h'(x+iy)|^2\dd x\le Cy^{-2}\int|h(x+iy/2)|^2\dd x$. In particular $\|h\|^2=2\int N$, so $N$ is integrable. Formula \eqref{count} also holds for $V=\mu(|w|)$, which has a conical point at $w=0$: replace $|w|$ by $|w|^2/(2\delta)+\delta/2$ for $|w|<\delta$ and let $\delta\to0$ by dominated convergence, which applies because $|u'|^2/|u|$ is locally integrable and, since $u\to1$ at infinity, the set $\{|u|<\frac12\}$ is bounded. With
+\[ \kappa=\tfrac12\Delta\mu(|w|)=\begin{cases}2-1/t,&t=|w|<1.4,\\ 4/7,&t>1.4,\end{cases} \]
+\eqref{star} becomes
+\begin{equation}\label{starN}
+\int_\C N(\kappa-e)\dd A\ge0 .
+\end{equation}
+
+The function $n$ is continuous and subharmonic on $\C\setminus\{1\}$ and vanishes for large $|w|$. Indeed, away from critical values, $n$ is locally the length of the vector with components $\max(-y_j,0)$, where the $y_j$ are the imaginary parts of the local inverses of $u$ and hence harmonic. The length of a vector of nonnegative subharmonic functions is subharmonic, as the supremum of its products with nonnegative unit vectors. The critical values are isolated in $\C\setminus\{1\}$ and $n$ is continuous there, so they are removable.
+
+\subsection*{The inner values are controlled by the outer ones}
+The factor $\kappa-e$ is negative only for $t<t_C=1/(2-e)$. Let $\tau_1=0.68$ and $\tau_0=2t_C-\tau_1\approx0.4896$. In the unit disc $N=n^2$ is subharmonic, so its mean over the circle $|w|=t$ is nondecreasing in $t$. Since $t(\kappa-e)=(2-e)t-1$ is antisymmetric about $t_C$, the ring $\tau_0<t<\tau_1$ contributes a nonnegative amount to \eqref{starN}. It remains to compare $t<\tau_0$ with $t>\tau_1$, where $\rho=\kappa-e>0$.
+
+Consider the discs $B(-b,r)$ with $b+\tau_1<r<b+1$, and the exteriors of wedges $\C\setminus\{v+\ell e^{i\gamma}:\ell\ge0,|\gamma|\le\beta\}$ with $\tau_1<v<1$ and $0<\beta<\pi/2$. The closure of each of these domains excludes the point $1$, each contains the disc $|w|\le\tau_0$, and its boundary lies in $|\zeta|>\tau_1$. So $n(w)$ is at most the Poisson integral of its boundary values. In the unbounded domains this uses that $n$ vanishes for large $|w|$. We average over
+\[ r=b+\tau_1+(1-\tau_1)\xi\quad\text{or}\quad v=\tau_1+(1-\tau_1)\xi,\qquad 0<\xi<1, \]
+with density $3[\omega_0(1-\xi)^2+2\omega_1\xi(1-\xi)+\omega_2\xi^2]$ and the weights of Table~\ref{weights}, whose sum is $1$. This gives a kernel $K_w(\zeta)\ge0$ supported in $|\zeta|>\tau_1$ with $n(w)\le\int K_wn\dd A$ for $|w|<\tau_0$. By the Cauchy--Schwarz inequality $N(w)\le\int\rho^{-1}K_w^2\dd A\int_{|\zeta|>\tau_1}\rho N\dd A$, and therefore
+\[ \int_{|w|<\tau_0}\Bigl(\frac1{|w|}+e-2\Bigr)N\dd A\le S\int_{|\zeta|>\tau_1}\rho N\dd A,\quad S=\int_{|w|<\tau_0}\Bigl(\frac1{|w|}+e-2\Bigr)\int\frac{K_w(\zeta)^2}{\rho(\zeta)}\dd A(\zeta)\dd A(w). \]
+If $S\le1$, then \eqref{starN} follows. An upper sum in interval arithmetic gives $S\le0.98127$ (program \texttt{certify\_stable.py}). The integral over $w$ is computed from the Taylor coefficients of $K_w$, which is harmonic in $w$, with a bound for the tail. The integral over $\zeta$ is bounded on adaptively refined cells, with separate estimates for $|\zeta-1|<10^{-5}$ and $|\zeta-1|>14$. A second program with a different mesh and enclosure gives $S\le0.9484$. \qed
+
+\begin{table}[t]\centering
+\caption{Weights $1000\,(\omega_0,\omega_1,\omega_2)$ used in the proof of Theorem~\ref{noninj}.}\label{weights}
+\begin{tabular}{llcll}\toprule
+\multicolumn{2}{c}{discs}&&\multicolumn{2}{c}{wedges}\\ \cmidrule{1-2}\cmidrule{4-5}
+$b=0.05$&$(57,53,5)$&&$\beta=40^\circ$&$(0,0,36)$\\
+$b=0.15$&$(22,86,55)$&&$\beta=55^\circ$&$(0,0,67)$\\
+$b=0.3$&$(11,67,55)$&&$\beta=70^\circ$&$(0,0,91)$\\
+$b=0.6$&$(10,46,63)$&&$\beta=85^\circ$&$(0,0,71)$\\
+$b=1.2$&$(0,30,67)$&&&\\
+$b=2.5$&$(0,0,58)$&&&\\
+$b=5$&$(0,0,50)$&&&\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{AIM} K.~Astala, T.~Iwaniec, G.~Martin, \emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}, Princeton University Press, 2009.
+\bibitem{BM} J.~M.~Ball, J.~E.~Marsden, Quasiconvexity at the boundary, positivity of the second variation and elastic stability, \emph{Arch. Rational Mech. Anal.} 86 (1984) 251--277. \url{https://doi.org/10.1007/BF00281558}.
+\bibitem{Biot} M.~A.~Biot, Surface instability of rubber in compression, \emph{Appl. Sci. Res.} 12 (1963) 168--182. \url{https://doi.org/10.1007/BF03184638}.
+\bibitem{CH} Y.~Cao, J.~W.~Hutchinson, Wrinkling phenomena in neo-Hookean film/substrate bilayers, \emph{J. Appl. Mech.} 79 (2012) 031019. \url{https://doi.org/10.1115/1.4005960}.
+\bibitem{CBFG} A.~Chernyavsky, J.~J.~Bramburger, G.~Fantuzzi, D.~Goluskin, Convex relaxations of integral variational problems: pointwise dual relaxation and sum-of-squares optimization, \emph{SIAM J. Optim.} 33 (2023) 481--512. \url{https://doi.org/10.1137/21M1455127}. arXiv:2110.03079.
+\bibitem{CY} L.~Chen, S.~Yang, How can a finite elastic crease relax at fixed contact length?, arXiv:2612.29996v1, 18 December 2026. The value $35.27\%$ is in Section~S7 of the Supplemental Material.
+\bibitem{Ci} P.~Ciarletta, Matched asymptotic solution for crease nucleation in soft solids, \emph{Nat. Commun.} 9 (2018) 496. \url{https://doi.org/10.1038/s41467-018-02979-6}.
+\bibitem{CT} P.~Ciarletta, L.~Truskinovsky, Soft nucleation of an elastic crease, \emph{Phys. Rev. Lett.} 122 (2019) 248001. \url{https://doi.org/10.1103/PhysRevLett.122.248001}.
+\bibitem{DM} B.~Dacorogna, J.~Moser, On a partial differential equation involving the Jacobian determinant, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} 7 (1990) 1--26. \url{https://doi.org/10.1016/S0294-1449(16)30307-9}.
+\bibitem{DK} M.~Diab, K.-S.~Kim, Ruga-formation instabilities of a graded stiffness boundary layer in a neo-Hookean solid, \emph{Proc. R. Soc. A} 470 (2014) 20140218. \url{https://doi.org/10.1098/rspa.2014.0218}.
+\bibitem{Duren} P.~L.~Duren, \emph{Univalent Functions}, Springer, 1983.
+\bibitem{FJM} G.~Friesecke, R.~D.~James, S.~M\"uller, A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity, \emph{Comm. Pure Appl. Math.} 55 (2002) 1461--1506. \url{https://doi.org/10.1002/cpa.10048}.
+\bibitem{HM11} E.~Hohlfeld, L.~Mahadevan, Unfolding the sulcus, \emph{Phys. Rev. Lett.} 106 (2011) 105702, with supporting information. \url{https://doi.org/10.1103/PhysRevLett.106.105702}. arXiv:1008.0694.
+\bibitem{HM12} E.~Hohlfeld, L.~Mahadevan, Scale and nature of sulcification patterns, \emph{Phys. Rev. Lett.} 109 (2012) 025701. \url{https://doi.org/10.1103/PhysRevLett.109.025701}. arXiv:1111.1494.
+\bibitem{HZS} W.~Hong, X.~Zhao, Z.~Suo, Formation of creases on the surfaces of elastomers and gels, \emph{Appl. Phys. Lett.} 95 (2009) 111901. \url{https://doi.org/10.1063/1.3211917}.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017) 1281--1292. \url{https://doi.org/10.1109/TC.2017.2690633}.
+\bibitem{LTBT} D.~Lee, N.~Triantafyllidis, J.~R.~Barber, M.~D.~Thouless, Surface instability of an elastic half space with material properties varying with depth, \emph{J. Mech. Phys. Solids} 56 (2008) 858--868. \url{https://doi.org/10.1016/j.jmps.2007.06.010}.
+\bibitem{LR} C.~Lonati, D.~Riccobelli, Loss of quasiconvexity at the boundary and crease nucleation in nonlinear elastic media, arXiv:2612.24194v1, 15 December 2026.
+\bibitem{MS} G.~P.~Mac Sithigh, Necessary conditions at the boundary for minimizers in incompressible finite elasticity, \emph{J. Elasticity} 81 (2005) 217. \url{https://doi.org/10.1007/s10659-005-9013-5}.
+\bibitem{Moser} J.~Moser, On the volume elements on a manifold, \emph{Trans. Amer. Math. Soc.} 120 (1965) 286--294. \url{https://doi.org/10.1090/S0002-9947-1965-0182927-5}.
+\bibitem{Qian} Q.~Qian, Rigorous two-sided quantitative bounds for boundary quasiconvexity of a compressed incompressible neo-Hookean half-plane (partial solution to PC-90136), Physics Commons, December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2352}. Proof: file \url{problems/PC-090136-neohookean-boundary-quasiconvexity/proof.md}, commit \texttt{3ffaa2ee} of 17 December 2026, in \url{https://github.com/QingyunQian/OpenProblemHunter}.
+\bibitem{SKK} S.~Song, M.~Kothari, K.-S.~Kim, On inherent hyperelastic crease, \emph{J. Mech. Phys. Solids} 190 (2024) 105716. \url{https://doi.org/10.1016/j.jmps.2024.105716}. Preprint: On hyperelastic crease, arXiv:2309.14626v1.
+\bibitem{WZ} Q.~Wang, X.~Zhao, A three-dimensional phase diagram of growth-induced surface instabilities, \emph{Sci. Rep.} 5 (2015) 8887. \url{https://doi.org/10.1038/srep08887}.
+\bibitem{PC} X.~Zhang, Z.~Cui, Problem PC-90136, Sharp loss of boundary quasiconvexity for a compressed incompressible neo-Hookean half-plane, Physics Commons, 16 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/1698}. Catalogue: \url{https://doi.org/10.5281/zenodo.25305117}. Calibration notes: folder \texttt{crease}, commit \texttt{aecc98c} of \url{https://github.com/DelicateNorman/pc-open-questions-20261216}.
+\end{thebibliography}
+\end{document}

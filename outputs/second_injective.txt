@@ -1,0 +1,2 @@
+R>=0 for tau>=-0.11: True
+0.913 PROVED tail from -3.914 cells 7608 margin 0.3726

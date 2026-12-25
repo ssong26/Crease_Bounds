@@ -1,0 +1,15 @@
+OpenMP using 4 threads (max 6, leaving 2 cores free)
+
+========================================================================
+PART 3A RIGOROUS VERIFICATION (C++/OpenMP): invalid_076_G2_shift
+========================================================================
+  [Region 2: Origin cube |x| <= 1.52588e-05] PASS (0.001s)
+  [Region 3: tau <= -3] PASS (10665 boxes, 0.854s)
+  [Region 4: tau >= 51/32] PASS (17825 boxes, 1.728s)
+  [Region 5: |theta| >= 4, box tau] PASS (25746 boxes, 1.944s)
+  [Region 6: Corners |theta| >= 4] PASS (514 boxes, 0.155s)
+    FIRST UNCERTIFIED BOX [Region 1] cell=(4,7,0) depth=30:
+      var0 in [-0.390869140625, -0.390625], theta in [0.146484375, 0.146942138672], e in [-0.00705078125, -0.0066796875]
+  [Region 1: Box minus origin] FAIL (1169752 boxes, 112.257s)
+==> OVERALL invalid_076_G2_shift: FAILED in 116.939s
+

@@ -1,0 +1,10 @@
+first free element: 1+U Bezier [0.0, 0.0, 0.031073688550350198, 0.04322359747177656]
+exact: min dpsi1/dR beyond first free element >= 0.6836443195156893
+area defect -1.4403404518e-06 +- 3.9e-11  slope 0.178372  eps 8.074906692016e-06 +- 2.2e-10
+min J >= 0.988432  max|J-1| <= 0.016530  max|Theta_s| <= 0.09444  max density error 3.91e-07  Q(end)=-3.46e-21 +- 1.59e-09
+A in [5.1440050926, 5.1440052708]
+B in [-0.9036880674, -0.9036879749]
+lambda 0.64700: lambda^4 A+B <= -2.2860e-03 PROVED
+lambda 0.64740: lambda^4 A+B <= -5.4762e-05 PROVED
+lambda 0.64741: lambda^4 A+B <= 1.0712e-06 not proved
+critical lambda >= 0.64740981

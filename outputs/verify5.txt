@@ -1,0 +1,16 @@
+class Re F'>=0 (|theta|<=pi/2), |y F''/F'|<=cos(theta) used; lambda = 69/100  K = 77332879/47610000  beta ~ 0.00000 gamma ~ 1.46917
+origin box tau>0 e>0: 0.0047
+origin box tau>0 e<0: 0.0046
+origin box tau<0 e>0: 0.0059
+origin box tau<0 e<0: 0.0058
+left: ok, 8293 boxes, 2.1s
+right: ok, 4587 boxes, 0.3s
+    interior level boxes 350080 remaining 306716 8s
+    interior level boxes 613432 remaining 473875 15s
+    interior level boxes 947750 remaining 640685 27s
+    interior level boxes 1281370 remaining 723109 55s
+    interior level boxes 1446218 remaining 416728 89s
+    interior level boxes 833456 remaining 166712 112s
+    interior level boxes 333424 remaining 56170 120s
+interior: ok, 6971305 boxes, 137.8s
+VERIFIED (class without overhang): stable for lambda >= 69/100, strain 31%  (140s)

@@ -1,0 +1,22 @@
+OpenMP using 4 threads (max 6, leaving 2 cores free)
+
+========================================================================
+PART 3A RIGOROUS VERIFICATION (C++/OpenMP): Theorem 9 (general, lambda = 0.76)
+========================================================================
+  [Region 2: Origin cube |x| <= 1.52588e-05] PASS (0.001s)
+  [Region 3: tau <= -3] PASS (10935 boxes, 0.882s)
+  [Region 4: tau >= 51/32] PASS (17769 boxes, 1.929s)
+  [Region 5: |theta| >= 4, box tau] PASS (25700 boxes, 1.702s)
+  [Region 6: Corners |theta| >= 4] PASS (516 boxes, 0.150s)
+  [Region 1: Box minus origin] PASS (5253477 boxes, 677.037s)
+==> OVERALL Theorem 9 (general, lambda = 0.76): RIGOROUSLY VERIFIED in 681.701s
+
+========================================================================
+PART 3A RIGOROUS VERIFICATION (C++/OpenMP): Proposition 11 (no overhang, lambda = 0.69)
+========================================================================
+  [Region 2: Origin cube |x| <= 1.52588e-05] PASS (0.001s)
+  [Region 3: tau <= -3] PASS (5467 boxes, 0.626s)
+  [Region 4: tau >= 51/32] PASS (7071 boxes, 0.971s)
+  [Region 1: Box minus origin] PASS (3736751 boxes, 379.963s)
+==> OVERALL Proposition 11 (no overhang, lambda = 0.69): RIGOROUSLY VERIFIED in 381.561s
+

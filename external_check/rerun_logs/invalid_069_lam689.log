@@ -1,0 +1,13 @@
+OpenMP using 4 threads (max 6, leaving 2 cores free)
+
+========================================================================
+PART 3A RIGOROUS VERIFICATION (C++/OpenMP): invalid_069_lam689
+========================================================================
+  [Region 2: Origin cube |x| <= 1.52588e-05] PASS (0.001s)
+  [Region 3: tau <= -3] PASS (5437 boxes, 0.679s)
+  [Region 4: tau >= 51/32] PASS (12779 boxes, 1.539s)
+    FIRST UNCERTIFIED BOX [Region 1] cell=(2,10,1) depth=30:
+      var0 in [-1.203125, -1.20266723633], theta in [1.119140625, 1.11956787109], e in [0.524505615234, 0.525283813477]
+  [Region 1: Box minus origin] FAIL (901434 boxes, 92.540s)
+==> OVERALL invalid_069_lam689: FAILED in 94.759s
+

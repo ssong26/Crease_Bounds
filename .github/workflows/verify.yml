@@ -1,0 +1,61 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  programs:
+    name: Programs of the paper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - name: Run all programs
+        run: sh run_all.sh
+      - name: Summary
+        if: always()
+        run: grep -h "PROVED\|VERIFIED\|PASS\|S <=" outputs/*.txt >> "$GITHUB_STEP_SUMMARY"
+
+  lean:
+    name: Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the compiled Mathlib files
+        run: lake exe cache get
+      - name: Build
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -q sorryAx "$RUNNER_TEMP/build.log"; then exit 1; fi
+      - name: Check the axioms
+        run: |
+          set -euo pipefail
+          for t in Crease.stable_six_percent Crease.flat_unique; do
+            printf 'import Crease\n#print axioms %s\n' "$t" > "$RUNNER_TEMP/Check.lean"
+            result="$(lake env lean "$RUNNER_TEMP/Check.lean")"
+            echo "$result"
+            test "$(echo "$result" | tr -d '\n' | sed 's/  */ /g')" = \
+              "'$t' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            echo "PASS: $result" >> "$GITHUB_STEP_SUMMARY"
+          done

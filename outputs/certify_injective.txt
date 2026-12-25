@@ -1,0 +1,1 @@
+lambda 0.913 PROVED, tail starts at tau = -3.904 cells 7588

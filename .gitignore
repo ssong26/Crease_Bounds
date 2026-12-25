@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.lake/
+*.bin
+*.aux
+*.log.tmp

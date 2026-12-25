@@ -1,0 +1,13 @@
+exact checks ok; lambda 69/100 K 1.6242990758244067 gamma 1.4691676095738007 W_e beyond e1 -4.914345674640681
+origin octant tau<0 e<0: smallest eigenvalue > 0.0021
+origin octant tau<0 e>0: smallest eigenvalue > 0.0022
+origin octant tau>0 e<0: smallest eigenvalue > 0.0018
+origin octant tau>0 e>0: smallest eigenvalue > 0.0019
+RESTRICTED to |theta|<=1.578125
+interior      boxes    3994031  undecided 0  smallest box half-width 1.1e-05
+left          boxes       1767  undecided 0  smallest box half-width 2.5e-02
+right         boxes      14519  undecided 0  smallest box half-width 1.8e-02
+side          boxes          0  undecided 0  smallest box half-width 1.0e+09
+left corner   boxes          0  undecided 0  smallest box half-width 1.0e+09
+right corner  boxes          0  undecided 0  smallest box half-width 1.0e+09
+PASS: Q>=0 for |theta|<=THMAX, all tau, e>-lambda   (51 s)
