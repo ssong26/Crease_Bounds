@@ -1,7 +1,12 @@
 # Rigorous two-sided bounds on the critical strain for creasing of a neo-Hookean half-plane
 
-Siyuan Song. Paper: [`paper/crease_bounds.pdf`](paper/crease_bounds.pdf), source `paper/crease_bounds.tex`.
-Problem: [Physics Commons PC-90136](https://github.com/OpenRSI-Foundation/physics-commons/issues/1698).
+[![Verify](https://github.com/ssong26/Crease_Bounds/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/Crease_Bounds/actions/workflows/verify.yml?query=branch%3Amain)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25632411-blue)](https://doi.org/10.5281/zenodo.25632411)
+
+Siyuan Song. Paper: [`paper/crease_bounds.pdf`](paper/crease_bounds.pdf), source `paper/crease_bounds.tex`.  
+Problem: [Physics Commons PC-90136](https://github.com/OpenRSI-Foundation/physics-commons/issues/1698).  
+Preprint: Zenodo, version v1.0.0, <https://doi.org/10.5281/zenodo.25632411>  
+Submission: [Physics Commons #7718](https://github.com/OpenRSI-Foundation/physics-commons/issues/7718)
 
 ## Result
 
