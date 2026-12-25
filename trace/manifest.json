@@ -1,0 +1,38 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90136",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code (cloud sessions)",
+  "started": "2026-12-23T15:15:23Z",
+  "ended": "2026-12-23T21:29:27Z",
+  "events": 416,
+  "events_with_time": 416,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Excerpts. Two sessions are covered: 2026-12-23 15:15-16:51 UTC (crease at 0.6474; first stability bounds and the conformal energy identity that the later proof starts from) and 18:43-21:30 UTC (stability bound 0.80, then 0.77, then 0.76). The part 15:42-16:19 UTC (conversation only), later parts of these sessions, and the sessions that audited the results and wrote the paper are not included.",
+    "Messages between the author, the assistant and other assistant sessions, and the project's private notes. The author's messages set the task and asked questions; one relayed hint for the stable side (Silling's 1991 self-folding tip and a 1/r far field as candidate stress fields) came from the author.",
+    "The model's internal reasoning: the session record does not contain its text.",
+    "Text of papers by other authors, the results of literature searches, and three outputs that only list working notes (two of them on other questions); the calls are kept and these outputs are marked.",
+    "Note on 'removed': the 18 items counted as e-mail addresses are matrix products in Python code (such as Q.T@sp.diags) that the script takes for addresses."
+  ],
+  "removed": {
+    "email": 18,
+    "home directory": 194
+  },
+  "sources": [
+    {
+      "file": "unstable_excerpt.jsonl",
+      "sha256": "cc5aced2b2edafa0d630c9e2cb13a68fc8afe62ed8335bb52b9572cf912105e6",
+      "records": 200
+    },
+    {
+      "file": "stable_excerpt.jsonl",
+      "sha256": "063f5f8174453de133aa1ab4d180146ea4b59a9645da1c7ebcb456333beb4976",
+      "records": 216
+    }
+  ]
+}
